@@ -1,10 +1,14 @@
+html
 <!DOCTYPE html>
 <html lang="bn">    
 <head>    
 <meta charset="UTF-8">    
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">    
 <title>Account Bazar Pro - VIP Gold Super Edition</title>    
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Firebase v10 Compat SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>  
@@ -15,59 +19,95 @@
 
 <style>    
 :root {  
+  --ad-top-height: 92px;
   --primary: #f59e0b; 
-  --primary-dark: #d97706; 
+  --primary-dark: #b45309; 
   --vip-gold: #fde047;
-  --vip-gold-glow: rgba(253, 224, 71, 0.45);
+  --nawab-gold-grad: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #b45309 100%);
+  --nawab-gold-soft: linear-gradient(135deg, rgba(253,224,71,0.18) 0%, rgba(180,83,9,0.22) 100%);
+  --vip-gold-glow: rgba(253, 224, 71, 0.48);
   --success: #10b981; 
   --error: #ef4444;  
-  --bg-gradient: radial-gradient(circle at 15% 15%, #231604 0%, #100b1d 45%, #05020c 100%);  
-  --glass-card: rgba(26, 20, 36, 0.94);
-  --glass-card-hover: rgba(35, 27, 48, 0.98);
-  --glass-border: rgba(253, 224, 71, 0.35);
-  --glass-shadow: 0 10px 35px 0 rgba(0, 0, 0, 0.75);
+  --bg-gradient: radial-gradient(circle at 12% 10%, #2b1a04 0%, #120b1d 45%, #05020a 100%);  
+  --glass-card: rgba(22, 16, 30, 0.94);
+  --glass-card-hover: rgba(34, 25, 46, 0.98);
+  --glass-border: rgba(253, 224, 71, 0.38);
+  --glass-shadow: 0 12px 38px 0 rgba(0, 0, 0, 0.78);
   --text-main: #f8fafc; 
   --text-muted: #cbd5e1; 
-  --topbar-bg: rgba(14, 10, 24, 0.96); 
+  --topbar-bg: rgba(12, 8, 20, 0.97); 
   --input-bg: rgba(255, 255, 255, 0.07);
   --tg-blue: #229ED9;
 }  
 
 body.light-theme {
-  --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fef3c7 40%, #fde68a 100%);
-  --glass-card: rgba(255, 255, 255, 0.95);
-  --glass-card-hover: rgba(255, 255, 255, 0.99);
-  --glass-border: rgba(217, 119, 6, 0.4);
-  --glass-shadow: 0 10px 35px 0 rgba(217, 119, 6, 0.22);
+  --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+  --glass-card: rgba(255, 255, 255, 0.96);
+  --glass-card-hover: rgba(255, 255, 255, 1);
+  --glass-border: rgba(217, 119, 6, 0.48);
+  --glass-shadow: 0 10px 35px 0 rgba(180, 83, 9, 0.22);
   --text-main: #1e1b4b; 
   --text-muted: #4b5563; 
   --topbar-bg: rgba(254, 243, 199, 0.98); 
-  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-bg: rgba(255, 255, 255, 0.92);
   --tg-blue: #0088cc;
 }
 
-*{ margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
 body{
   background: var(--bg-gradient); background-size: 300% 300%;
   animation: gradientFlow 14s ease infinite; min-height: 100vh;
-  color: var(--text-main); padding-top: 138px; padding-bottom: 95px; overflow-x: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  color: var(--text-main);
+  padding-top: calc(var(--ad-top-height) + 60px);
+  padding-bottom: 92px;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease, padding-top 0.4s ease;
 }
 @keyframes gradientFlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-thumb { background: var(--vip-gold); border-radius: 10px; }
 
-/* 🌟 বড় সাইজের অপ্টিমাইজড টপ অ্যাডবার (Adsterra Banner Container) 🌟 */
+/* 🌟 টপে সরাসরি স্বয়ংক্রিয় ও রেসপন্সিভ বিজ্ঞাপন ফ্রেম 🌟 */
 .top-fixed-ad-container {
-  position: fixed; top: 0; left: 0; width: 100%; height: 78px;
-  background: linear-gradient(90deg, #180901 0%, #291201 50%, #0d0614 100%);
-  border-bottom: 2px solid var(--vip-gold); z-index: 99999;
+  position: fixed; top: 0; left: 0; width: 100%; height: var(--ad-top-height);
+  background: #05030a; border-bottom: 2px solid var(--vip-gold); z-index: 99999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 4px 10px; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+  box-shadow: 0 4px 22px rgba(245, 158, 11, 0.45); overflow: hidden;
+  transition: height 0.4s ease;
 }
-.adsterra-banner-wrapper {
-  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  overflow: hidden; background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px dashed rgba(253, 224, 71, 0.45);
+.adsterra-banner-iframe {
+  width: 100%; height: 100%; border: none; outline: none; background: #000;
+}
+.top-ad-control-bar {
+  position: absolute; bottom: 3px; right: 8px; z-index: 5;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(10, 8, 18, 0.9); border: 1px solid var(--vip-gold);
+  border-radius: 14px; padding: 2px 9px; font-size: 10px; color: var(--vip-gold); font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.top-ad-toggle-btn {
+  background: var(--nawab-gold-grad); color: #000; border: none; border-radius: 10px;
+  padding: 1px 7px; font-size: 9px; font-weight: 900; cursor: pointer;
+}
+.top-ad-mini-bar {
+  display: none; width: 100%; height: 100%; padding: 0 12px;
+  align-items: center; justify-content: space-between;
+  background: linear-gradient(90deg, #1a1004, #090512, #1a1004);
+  font-size: 11px; color: var(--vip-gold); font-weight: 700;
+}
+.top-fixed-ad-container.shrunk .adsterra-banner-iframe,
+.top-fixed-ad-container.shrunk .top-ad-control-bar { display: none; }
+.top-fixed-ad-container.shrunk .top-ad-mini-bar { display: flex; }
+
+/* 🌟 স্ক্রিনের উপর ফ্লোটিং সরাসরি কভার বিজ্ঞাপন 🌟 */
+.floating-mini-cover-ad {
+  position: fixed; bottom: 75px; left: 10px; width: 135px; height: 90px;
+  background: #000; border: 2px solid var(--vip-gold);
+  border-radius: 12px; z-index: 99998; box-shadow: 0 5px 25px rgba(0,0,0,0.85);
+  display: flex; flex-direction: column; overflow: hidden; animation: zoomModal 0.3s ease;
+}
+.floating-mini-cover-ad .cover-header {
+  background: rgba(14, 10, 24, 0.95); padding: 2px 6px; display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: var(--vip-gold); border-bottom: 1px solid rgba(253, 224, 71, 0.3);
 }
 
 .glass-panel {
@@ -75,8 +115,74 @@ body{
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   border: 1.5px solid var(--glass-border);
-  border-radius: 22px; padding: 18px; margin-bottom: 14px;
+  border-radius: 22px; padding: 16px; margin-bottom: 14px;
   box-shadow: var(--glass-shadow); position: relative; overflow: hidden;
+}
+
+/* 🌟 প্রিমিয়াম নবাবপুর গোল্ড ফিনটেক ওয়ালেট কার্ড 🌟 */
+.nawab-fintech-wallet {
+  background: linear-gradient(145deg, rgba(35, 22, 4, 0.96) 0%, rgba(18, 12, 28, 0.98) 55%, rgba(42, 26, 4, 0.95) 100%);
+  border: 2px solid var(--vip-gold);
+  border-radius: 24px; padding: 18px 16px; margin-bottom: 14px;
+  box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25), inset 0 0 28px rgba(253, 224, 71, 0.08);
+  position: relative; overflow: hidden;
+}
+body.light-theme .nawab-fintech-wallet {
+  background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+  box-shadow: 0 12px 35px rgba(217, 119, 6, 0.24);
+}
+.nawab-fintech-wallet::before {
+  content: ""; position: absolute; top: -50%; right: -30%; width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.currency-switch-pill {
+  display: inline-flex; background: rgba(0,0,0,0.45); border: 1.5px solid var(--vip-gold);
+  border-radius: 20px; padding: 2px; gap: 2px;
+}
+body.light-theme .currency-switch-pill { background: rgba(180, 83, 9, 0.12); }
+.curr-opt {
+  padding: 3px 10px; border-radius: 16px; font-size: 10px; font-weight: 900;
+  cursor: pointer; color: var(--text-muted); transition: all 0.2s;
+}
+.curr-opt.active { background: var(--nawab-gold-grad); color: #000; box-shadow: 0 2px 8px rgba(245,158,11,0.4); }
+
+.fintech-hero-amount {
+  font-size: 32px; font-weight: 900; letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #ffffff 10%, #fde047 55%, #f59e0b 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.15;
+}
+body.light-theme .fintech-hero-amount {
+  background: linear-gradient(135deg, #78350f 10%, #b45309 60%, #d97706 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.fintech-highlight-strip {
+  background: var(--nawab-gold-soft); border: 1px dashed var(--vip-gold);
+  border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+
+/* 🌟 কুইক হাব অ্যাকশন গ্রিড (রেট/নিয়ম, নোটিফিকেশন, ভিডিও) 🌟 */
+.vip-hub-actions-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+}
+.vip-hub-btn {
+  background: var(--glass-card); border: 1.5px solid var(--vip-gold);
+  border-radius: 16px; padding: 10px 6px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45); transition: transform 0.15s, border-color 0.2s;
+  position: relative;
+}
+.vip-hub-btn:active { transform: scale(0.96); }
+.vip-hub-btn i { font-size: 18px; }
+.vip-hub-btn span { font-size: 11px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+.notif-badge-dot {
+  position: absolute; top: 5px; right: 6px; background: #ef4444; color: #fff;
+  font-size: 9px; font-weight: 900; min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 10px; display: none; align-items: center; justify-content: center;
+  border: 1.5px solid #fff;
 }
 
 .splash-screen {
@@ -93,7 +199,7 @@ body{
 }
 
 .toast-container {
-  position: fixed; top: 88px; left: 50%; transform: translateX(-50%) translateY(-100px);
+  position: fixed; top: calc(var(--ad-top-height) + 12px); left: 50%; transform: translateX(-50%) translateY(-130px);
   z-index: 1100000; display: flex; align-items: center; gap: 10px;
   background: rgba(20, 15, 30, 0.98); backdrop-filter: blur(20px);
   border: 1.5px solid var(--vip-gold); padding: 12px 20px; border-radius: 18px;
@@ -106,24 +212,25 @@ body{
 
 .modal-popup-overlay {
   position: fixed !important; inset: 0 !important;
-  background: rgba(0, 0, 0, 0.92) !important; backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  z-index: 100050 !important; display: none; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(0, 0, 0, 0.92) !important; backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  z-index: 100050 !important; display: none; align-items: center; justify-content: center; padding: 16px;
+  overflow-y: auto;
 }
 .modal-popup-card {
   background: var(--glass-card); backdrop-filter: blur(35px);
   -webkit-backdrop-filter: blur(35px);
   border: 2px solid var(--vip-gold);
-  border-radius: 26px; padding: 22px 18px; width: 100%; max-width: 440px;
+  border-radius: 26px; padding: 20px 16px; width: 100%; max-width: 460px;
   text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.85);
-  position: relative; animation: zoomModal 0.25s ease-out;
+  position: relative; animation: zoomModal 0.25s ease-out; margin: auto;
 }
 @keyframes zoomModal { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
 
-/* 🌟 ফ্লোটিং বাবল ও মেনু উইজেট (Floating Bubble Widget) 🌟 */
+/* 🌟 ফ্লোটিং অ্যাসিস্ট্যান্ট বাবল ও উইজেট 🌟 */
 #floatingAssistantBubble {
   position: fixed; bottom: 120px; right: 18px; width: 56px; height: 56px; border-radius: 50%;
-  background: linear-gradient(135deg, #fde047 0%, #f59e0b 60%, #b45309 100%);
+  background: var(--nawab-gold-grad);
   border: 2.5px solid #fff; box-shadow: 0 8px 25px rgba(245, 158, 11, 0.65);
   display: flex; align-items: center; justify-content: center; z-index: 999990;
   cursor: grab; user-select: none; touch-action: none; transition: transform 0.15s;
@@ -150,7 +257,6 @@ body{
 }
 .float-action-btn:hover, .float-action-btn:active { background: rgba(245, 158, 11, 0.2); border-color: var(--vip-gold); }
 
-/* মাল্টি-বক্স সুইচ প্যানেল */
 .multi-box-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
 .box-tab-pill {
   padding: 5px 12px; background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border);
@@ -173,7 +279,7 @@ body{
 }
 .sidebar-drawer.open { left: 0; }
 .side-item {
-  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px;
   border-radius: 16px; background: rgba(255,255,255,0.03); color: var(--text-main);
   font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
   transition: all 0.2s;
@@ -181,18 +287,18 @@ body{
 .side-item:hover, .side-item:active { border-color: var(--vip-gold); background: rgba(245,158,11,0.18); transform: translateX(4px); }
 
 .input-field {
-  width: 100%; height: 46px; border: 1.5px solid var(--glass-border); border-radius: 16px;
-  padding: 0 16px; outline: none; font-size: 13px; color: var(--text-main); background: var(--input-bg);
-  margin-bottom: 12px; transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; height: 44px; border: 1.5px solid var(--glass-border); border-radius: 14px;
+  padding: 0 14px; outline: none; font-size: 13px; color: var(--text-main); background: var(--input-bg);
+  margin-bottom: 10px; transition: border-color 0.2s, box-shadow 0.2s;
 }
 .input-field:focus { border-color: var(--vip-gold); box-shadow: 0 0 14px rgba(253, 224, 71, 0.4); }
 .eye-toggle-btn { position: absolute; right: 14px; color: var(--vip-gold); cursor: pointer; }
 
 .auth-btn {
-  height: 46px; border: none; border-radius: 16px; width: 100%;
-  background: linear-gradient(135deg, #fde047 0%, #f59e0b 60%, #b45309 100%); color: #000;
+  height: 44px; border: none; border-radius: 16px; width: 100%;
+  background: var(--nawab-gold-grad); color: #000;
   font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); transition: transform 0.15s;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); transition: transform 0.15s; text-decoration: none;
 }
 .auth-btn:active { transform: scale(0.97); }
 
@@ -205,18 +311,21 @@ body{
   height:54px; background: var(--topbar-bg);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
-  display:flex; align-items:center; justify-content:space-between; padding:0 14px;
-  border-bottom: 1.5px solid var(--glass-border); position:fixed; top:78px; left:0; width:100%; z-index:999;
+  display:flex; align-items:center; justify-content:space-between; padding:0 10px;
+  border-bottom: 1.5px solid var(--glass-border); position:fixed; top: var(--ad-top-height); left:0; width:100%; z-index:9998;
+  transition: top 0.4s ease;
 }
-.brand-wrap { display: flex; align-items: center; gap: 8px; }
-.topbar-logo { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--vip-gold); }
-.logo{ font-size:14px; font-weight:900; background: linear-gradient(135deg, #fff, #fde047, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.topbar-logo { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--vip-gold); flex-shrink: 0; }
+.logo{ font-size:13px; font-weight:900; background: linear-gradient(135deg, #fff, #fde047, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.light-theme .logo { background: linear-gradient(135deg, #78350f, #b45309, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
 .top-btn {
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border); color: var(--text-main);
-  padding: 0 8px; height: 32px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; gap: 4px;
+  padding: 0 7px; height: 30px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; gap: 4px; position: relative;
 }
 
-.screen{ display:none; padding:16px; }
+.screen{ display:none; padding:14px; }
 .screen.active{ display:block; animation: fadeIn 0.3s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -224,17 +333,21 @@ body{
   font-size: 15px; font-weight: 800; color: var(--vip-gold); margin-bottom: 12px;
   display: flex; align-items: center; justify-content: space-between;
 }
-.balance-matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-.balance-tile {
-  background: rgba(255, 255, 255, 0.03); border: 1.5px solid var(--glass-border);
-  padding: 12px 10px; border-radius: 16px; text-align: center;
-}
-.balance-tile .val { font-size: 18px; font-weight: 900; color: var(--text-main); margin-top: 3px; }
-.balance-tile .lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+body.light-theme .card-title { color: #b45309; }
 
-.status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 800; }
+.balance-matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+.balance-tile {
+  background: rgba(255, 255, 255, 0.04); border: 1.5px solid var(--glass-border);
+  padding: 10px 8px; border-radius: 16px; text-align: center;
+}
+body.light-theme .balance-tile { background: rgba(255,255,255,0.72); }
+.balance-tile .val { font-size: 16px; font-weight: 900; color: var(--text-main); margin-top: 2px; }
+.balance-tile .lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; }
+
+.status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 800; cursor: pointer; }
 .st-approved { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
 .st-pending { background: rgba(245, 158, 11, 0.2); color: #fde047; border: 1px solid #f59e0b; }
+body.light-theme .st-pending { color: #b45309; }
 .st-rejected { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; }
 
 .geo-info-tag {
@@ -242,12 +355,14 @@ body{
   padding: 3px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--vip-gold); color: var(--vip-gold);
 }
+body.light-theme .geo-info-tag { color: #92400e; background: rgba(245, 158, 11, 0.14); }
 
 /* চ্যাট ও মেগা কমিউনিটি */
 .tg-group-card {
-  display: flex; flex-direction: column; height: calc(100vh - 240px);
+  display: flex; flex-direction: column; height: calc(100vh - var(--ad-top-height) - 142px);
   background: var(--glass-card); border: 2px solid var(--glass-border);
   border-radius: 24px; overflow: hidden; position: relative;
+  transition: height 0.4s ease;
 }
 .tg-header-bar {
   background: rgba(14, 10, 24, 0.95); border-bottom: 1.5px solid var(--glass-border);
@@ -281,7 +396,7 @@ body{
   border: 1px solid #ef4444; border-radius: 12px; padding: 4px 10px; margin: 4px 10px; font-size: 11px; color: #ef4444;
 }
 
-/* 🌟 পারফেক্ট ক্যানভাস স্পিন হুইল ডিজাইন (টাকা দেখা যাবে) 🌟 */
+/* ক্যানভাস স্পিন হুইল */
 .spin-container { position: relative; width: 250px; height: 250px; margin: 15px auto; }
 #mainSpinCanvas {
   width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--vip-gold);
@@ -304,8 +419,33 @@ body{
 .nav-item {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   color: var(--text-muted); font-size: 9px; font-weight: 700; cursor: pointer; gap: 3px;
+  flex: 1;
 }
+.nav-item i { font-size: 15px; }
 .nav-item.active { color: var(--vip-gold); }
+body.light-theme .nav-item.active { color: #b45309; }
+
+/* রেট, নোটিফিকেশন ও ভিডিও কার্ড স্টাইল */
+.rate-rule-card {
+  background: rgba(255, 255, 255, 0.04); border: 1.5px solid var(--glass-border);
+  border-radius: 16px; padding: 12px; text-align: left;
+}
+body.light-theme .rate-rule-card { background: rgba(255,255,255,0.75); }
+.notif-item-card {
+  background: rgba(255, 255, 255, 0.04); border-left: 4px solid var(--vip-gold);
+  border-radius: 14px; padding: 11px 12px; text-align: left;
+}
+.notif-item-card.notif-issue { border-left-color: #ef4444; background: rgba(239,68,68,0.08); }
+.notif-item-card.notif-pending { border-left-color: #f59e0b; background: rgba(245,158,11,0.08); }
+.notif-item-card.notif-success { border-left-color: #10b981; background: rgba(16,185,129,0.08); }
+
+.filter-tab-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.filter-pill-btn {
+  flex: 1; min-width: 65px; padding: 6px 8px; border-radius: 12px; font-size: 10px; font-weight: 800;
+  border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text-main);
+  cursor: pointer; text-align: center;
+}
+.filter-pill-btn.active { background: var(--nawab-gold-grad); color: #000; border-color: var(--vip-gold); }
 
 /* কল ওভারলে */
 #callOverlay {
@@ -326,12 +466,29 @@ body{
 </head>    
 <body>
 
-<!-- 🌟 ১. লাইভ Adsterra ব্যানার কন্টেইনার 🌟 -->
+<!-- 🌟 ১. টপে সরাসরি স্বয়ংক্রিয় ও অটো-শ্রিংকিং বিজ্ঞাপন ফ্রেম 🌟 -->
 <div class="top-fixed-ad-container" id="topFixedAdContainer">
-  <div class="adsterra-banner-wrapper" id="adsterraTopBannerSlot"></div>
+  <iframe id="topDirectAdIframe" class="adsterra-banner-iframe" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+  <div class="top-ad-control-bar" id="topAdControlBar">
+    <span><i class="fa-solid fa-rectangle-ad"></i> স্পনসর <b id="topAdShrinkTimer">10s</b></span>
+    <button class="top-ad-toggle-btn" onclick="shrinkTopAdBanner()"><i class="fa-solid fa-compress"></i> ছোট করুন</button>
+  </div>
+  <div class="top-ad-mini-bar" id="topAdMiniBar">
+    <span><i class="fa-solid fa-crown"></i> VIP Gold ওয়ার্কস্পেস (বিজ্ঞাপন মিনিমাইজড)</span>
+    <button class="top-ad-toggle-btn" onclick="expandTopAdBanner()"><i class="fa-solid fa-expand"></i> বিজ্ঞাপন দেখুন</button>
+  </div>
 </div>
 
-<!-- 🌟 ২. ফ্লোটিং অ্যাসিস্ট্যান্ট বাবল ও উইজেট 🌟 -->
+<!-- 🌟 ২. স্ক্রিনের উপর ফ্লোটিং সরাসরি কভার বিজ্ঞাপন 🌟 -->
+<div class="floating-mini-cover-ad" id="miniCoverAdContainer">
+  <div class="cover-header">
+    <span><i class="fa-solid fa-rectangle-ad"></i> Sponsored</span>
+    <span onclick="closeMiniCoverAd()" style="cursor:pointer; font-weight:bold; color:#ef4444;">&times;</span>
+  </div>
+  <iframe id="miniCoverAdIframe" style="width:100%; height:100%; border:none; background:#000;" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+</div>
+
+<!-- 🌟 ৩. ফ্লোটিং অ্যাসিস্ট্যান্ট বাবল ও উইজেট 🌟 -->
 <div id="floatingAssistantBubble" title="ABP Floating Assistant">
   <i class="fa-solid fa-wand-magic-sparkles floating-assistant-icon"></i>
   <span class="floating-badge">VIP</span>
@@ -344,7 +501,6 @@ body{
     <span onclick="toggleFloatingAssistantMenu()" style="cursor:pointer; color:#ef4444; font-size:18px; font-weight:bold;">&times;</span>
   </div>
 
-  <!-- চাবি (2FA Auto-Paste & Generate) -->
   <button class="float-action-btn" onclick="executeQuick2FA()">
     <i class="fa-solid fa-key" style="color:var(--vip-gold); font-size:18px;"></i>
     <div style="text-align:left;">
@@ -353,7 +509,6 @@ body{
     </div>
   </button>
 
-  <!-- মাল্টিপল ঘর (A, B, C, D Switcher) -->
   <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; padding:10px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
       <span style="font-size:11px; color:var(--vip-gold); font-weight:bold;"><i class="fa-solid fa-layer-group"></i> মাল্টি-ঘর সুইচ (A, B, C, D)</span>
@@ -367,12 +522,11 @@ body{
     </div>
   </div>
 
-  <!-- কুইক শিট বাটন -->
   <button class="float-action-btn" onclick="quickOpenGoogleSheetHub()">
     <i class="fa-solid fa-table" style="color:#10b981; font-size:18px;"></i>
     <div style="text-align:left;">
       <div style="color:#10b981; font-weight:bold;">কুইক গুগল শিট হাব</div>
-      <div style="font-size:10px; color:var(--text-muted);">এক ক্লিকে সেল ও আইডি ভেরিফিকেশন ডাটা</div>
+      <div style="font-size:10px; color:var(--text-muted);">এক ক্লিকে সেল ও ভেরিফিকেশন ডাটা</div>
     </div>
   </button>
 </div>
@@ -381,39 +535,291 @@ body{
 <div class="splash-screen" id="splashScreen">  
   <img src="https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png" class="splash-logo-img">
   <div style="font-size:20px; font-weight:900; color:var(--vip-gold); margin-top:12px;">Account Bazar Pro</div>  
+  <div style="font-size:11px; color:#cbd5e1; margin-top:3px;">VIP Nawabpur Gold Fintech Edition</div>
   <div class="percentage-badge" id="loaderPercentage">১%</div>  
 </div>  
 
-<!-- টোস্ট নোটিফিকেশন -->  
 <div class="toast-container" id="customToast">  
   <div class="toast-text" id="toastText">বিজ্ঞপ্তি</div>  
 </div>  
 
-<!-- 🌟 ১৫ সেকেন্ড রিওয়ার্ডেড অ্যাড মোডাল (Adsterra Live Rewarded Ad) 🌟 -->
-<div class="modal-popup-overlay" id="spinRewardedAdModal">
-  <div class="modal-popup-card" style="border-color:#ef4444; max-width:390px;">
-    <div style="font-size:38px; color:#ef4444; margin-bottom:6px;"><i class="fa-solid fa-gift"></i></div>
-    <h3 style="color:var(--vip-gold); font-size:17px; font-weight:900;">স্পনসর বিজ্ঞাপন দেখুন</h3>
-    <p style="color:var(--text-muted); font-size:12px; margin:4px 0 12px;">স্পিন আনলক করতে বিজ্ঞাপনটি সম্পূর্ণ দেখুন</p>
-    
-    <div id="adsterraRewardedContainer" style="width:100%; height:180px; background:rgba(0,0,0,0.5); border:1px dashed var(--vip-gold); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; overflow:hidden;"></div>
-
-    <div style="font-size:16px; font-weight:900; color:#ef4444; margin-bottom:12px;" id="adCountdownText">
-      বিজ্ঞাপন বাকি: <span id="adTimerSeconds">15</span> সেকেন্ড
+<!-- 🌟 ইন-অ্যাপ ভিডিও গাইড মোডাল (অ্যাপের ভেতরেই ভিডিও দেখার সিস্টেম) 🌟 -->
+<div class="modal-popup-overlay" id="inAppVideoModal">
+  <div class="modal-popup-card" style="max-width:480px; border-color:var(--vip-gold); text-align:left;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-circle-play" style="color:#ef4444;"></i> <span id="inAppVideoModalTitle">ইন-অ্যাপ ভিডিও গাইড</span></span>
+      <span onclick="closeInAppVideoModal()" style="cursor:pointer; font-size:22px; color:#ef4444;">&times;</span>
     </div>
+
+    <div id="inAppVideoPlayerContainer" style="width:100%; aspect-ratio:16/9; background:#000; border:2px solid var(--vip-gold); border-radius:16px; overflow:hidden; margin-bottom:12px; display:flex; align-items:center; justify-content:center;">
+      <span style="color:var(--text-muted); font-size:12px;">ভিডিও লোড হচ্ছে...</span>
+    </div>
+
+    <div style="font-size:12px; font-weight:800; color:var(--vip-gold); margin-bottom:6px;" id="inAppVideoCurrentTitle">গাইডলাইন ভিডিও</div>
+    <div style="font-size:11px; color:var(--text-muted); margin-bottom:10px;" id="inAppVideoCurrentDesc">অ্যাপের ভেতরে থেকেই কাজের ও ভেরিফিকেশনের নিয়ম দেখে নিন।</div>
+
+    <div style="font-size:11px; font-weight:800; color:var(--text-main); margin-bottom:6px;"><i class="fa-solid fa-list-ul" style="color:var(--vip-gold);"></i> অন্যান্য গাইড ভিডিও তালিকা:</div>
+    <div id="inAppVideoPlaylist" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+</div>
+
+<!-- 🌟 অ্যাকাউন্ট রেট, নিয়ম ও আপডেট হাব মোডাল (অ্যাডমিন নিয়ন্ত্রিত) 🌟 -->
+<div class="modal-popup-overlay" id="rateRulesHubModal">
+  <div class="modal-popup-card" style="max-width:500px; border-color:var(--vip-gold); text-align:left;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-scale-balanced" style="color:var(--vip-gold);"></i> অ্যাকাউন্ট রেট, নিয়ম ও আপডেট হাব</span>
+      <span onclick="closeRateRulesHubModal()" style="cursor:pointer; font-size:22px; color:#ef4444;">&times;</span>
+    </div>
+
+    <div style="background:var(--nawab-gold-soft); border:1.5px solid var(--vip-gold); border-radius:14px; padding:10px 12px; margin-bottom:12px;">
+      <div style="font-size:11px; font-weight:900; color:var(--vip-gold);"><i class="fa-solid fa-clock"></i> আজকের লাইভ আপডেট ও সময়সূচি:</div>
+      <div style="font-size:11px; color:var(--text-main); margin-top:3px;" id="hubLiveUpdateScheduleText">সকাল ৯:০০ টা থেকে রাত ১২:০০ টা পর্যন্ত সব ক্যাটাগরির আইডি নেওয়া হচ্ছে। সঠিক নিয়ম মেনে সাবমিট করুন।</div>
+    </div>
+
+    <div id="rateRulesHubListContainer" style="max-height:380px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
+
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="auth-btn" style="flex:1; height:40px;" onclick="closeRateRulesHubModal(); switchMainTab('submitTab');">
+        <i class="fa-solid fa-cloud-arrow-up"></i> এখনই অ্যাকাউন্ট সেল দিন
+      </button>
+      <button class="auth-btn" style="flex:1; height:40px; background:#ef4444; color:#fff;" onclick="openInAppVideoModal('work')">
+        <i class="fa-solid fa-circle-play"></i> কাজের ভিডিও দেখুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 🌟 নোটিফিকেশন ও অ্যালার্ট সেন্টার মোডাল 🌟 -->
+<div class="modal-popup-overlay" id="notificationCenterModal">
+  <div class="modal-popup-card" style="max-width:480px; border-color:var(--vip-gold); text-align:left;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-bell" style="color:var(--vip-gold);"></i> নোটিফিকেশন ও অ্যালার্ট সেন্টার</span>
+      <span onclick="closeNotificationCenter()" style="cursor:pointer; font-size:22px; color:#ef4444;">&times;</span>
+    </div>
+
+    <div class="filter-tab-row">
+      <button class="filter-pill-btn active" onclick="filterNotifications('all', this)">সব আপডেট</button>
+      <button class="filter-pill-btn" onclick="filterNotifications('issue', this)">নষ্ট/সমস্যা</button>
+      <button class="filter-pill-btn" onclick="filterNotifications('pending', this)">পেন্ডিং/রিপোর্ট</button>
+      <button class="filter-pill-btn" onclick="filterNotifications('success', this)">সাক্সেস</button>
+    </div>
+
+    <div id="notificationCenterList" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+      <div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">নোটিফিকেশন লোড হচ্ছে...</div>
+    </div>
+  </div>
+</div>
+
+<!-- 🌟 ১৫ সেকেন্ড সরাসরি রিওয়ার্ডেড বিজ্ঞাপন মোডাল 🌟 -->
+<div class="modal-popup-overlay" id="spinRewardedAdModal">
+  <div class="modal-popup-card" style="border-color:#ef4444; max-width:390px; padding:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span style="color:#ef4444; font-size:12px; font-weight:900;"><i class="fa-solid fa-circle-play"></i> স্পনসর বিজ্ঞাপন চলছে</span>
+      <span style="font-size:13px; font-weight:900; color:var(--vip-gold);">বাকি: <b id="adTimerSeconds" style="color:#ef4444;">15</b> সে.</span>
+    </div>
+    
+    <div style="width:100%; height:260px; background:#000; border:2px solid var(--vip-gold); border-radius:12px; overflow:hidden; margin-bottom:10px;">
+      <iframe id="rewardedDirectAdIframe" style="width:100%; height:100%; border:none;" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    </div>
+
     <button class="auth-btn" id="claimSpinRewardBtn" style="background:gray; color:#fff; cursor:not-allowed;" disabled onclick="finishRewardedAdAndSpin()">
       অপেক্ষা করুন...
     </button>
   </div>
 </div>
 
-<!-- 🌟 উইথড্র ইন্টারস্টিশিয়াল অ্যাড মোডাল (Adsterra Interstitial Live Slot) 🌟 -->
+<!-- 🌟 উইথড্র সরাসরি ইন্টারস্টিশিয়াল বিজ্ঞাপন মোডাল 🌟 -->
 <div class="modal-popup-overlay" id="withdrawInterstitialModal">
-  <div class="modal-popup-card" style="border-color:var(--vip-gold);">
-    <h3 style="color:var(--vip-gold); font-size:16px; font-weight:900; margin-bottom:6px;">নিরাপদ উত্তোলন ভেরিফিকেশন</h3>
-    <p style="color:var(--text-muted); font-size:11px; margin-bottom:12px;">উইথড্র রিকোয়েস্ট নিশ্চিত করতে বিজ্ঞাপনটি দেখুন...</p>
-    <div id="adsterraWithdrawAdSlot" style="width:100%; height:190px; background:rgba(0,0,0,0.4); border:1px dashed var(--vip-gold); border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; overflow:hidden;"></div>
+  <div class="modal-popup-card" style="border-color:var(--vip-gold); max-width:390px; padding:12px;">
+    <div style="font-size:12px; font-weight:900; color:var(--vip-gold); margin-bottom:6px; display:flex; justify-content:space-between;">
+      <span><i class="fa-solid fa-shield-halved"></i> সিকিউর উইথড্র ভেরিফিকেশন</span>
+      <span style="color:#10b981;">লাইভ প্রসেসিং</span>
+    </div>
+    
+    <div style="width:100%; height:260px; background:#000; border:2px solid var(--vip-gold); border-radius:12px; overflow:hidden; margin-bottom:10px;">
+      <iframe id="withdrawDirectAdIframe" style="width:100%; height:100%; border:none;" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    </div>
+
     <button class="auth-btn" onclick="executeActualWithdrawal()"><i class="fa-solid fa-check-circle"></i> বিজ্ঞাপন শেষ করে টাকা তুলুন</button>
+  </div>
+</div>
+
+<!-- 🌟 আপগ্রেডেড একাউন্ট ভেরিফিকেশন (KYC, NID/জন্মনিবন্ধন, WhatsApp SMS, IP ও ইন-অ্যাপ ভিডিও বাটন) 🌟 -->
+<div class="modal-popup-overlay" id="verifyAccountModal">
+  <div class="modal-popup-card" style="border-color:#10b981; max-width:440px; text-align:left;">
+    <div class="card-title" style="margin-bottom:8px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <img src="https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png" style="width:30px; height:30px; border-radius:50%; border:1.5px solid var(--vip-gold);">
+        <span style="font-size:14px;"><i class="fa-solid fa-certificate" style="color:#10b981;"></i> একাউন্ট ভেরিফিকেশন ও আইপি একটিভ</span>
+      </div>
+      <span onclick="closeVerifyModal()" style="cursor:pointer; font-size:22px; color:#ef4444;">&times;</span>
+    </div>
+
+    <!-- ইন-অ্যাপ ভিডিও গাইড বাটন (ভেরিফিকেশনের জন্য) -->
+    <button onclick="openInAppVideoModal('verify')" style="width:100%; margin-bottom:10px; padding:8px 12px; border-radius:12px; border:1.5px solid #ef4444; background:rgba(239,68,68,0.14); color:#fff; font-size:12px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <i class="fa-solid fa-circle-play" style="color:#ef4444; font-size:16px;"></i> কিভাবে ভেরিফাই করবেন? (ভিডিও দেখুন)
+    </button>
+
+    <div style="background:rgba(16, 185, 129, 0.1); border:1px dashed #10b981; border-radius:12px; padding:8px 10px; margin-bottom:10px; font-size:11px; color:var(--text-muted);">
+      <i class="fa-solid fa-shield-halved" style="color:#10b981;"></i> NID বা জন্মসনদের কপি সাবমিট করুন। অ্যাডমিন আপনার দেওয়া নম্বরে <b>WhatsApp ভেরিফিকেশন কোড ও এসএমএস</b> পাঠাবেন এবং আইপি একটিভ করবেন।
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:rgba(255,255,255,0.03); padding:8px; border-radius:10px; border:1px solid var(--glass-border);">
+      <div id="currentVerifyBadgeStatus"><span class="status-pill st-pending">স্ট্যাটাস: আনভেরিফাইড ⏳</span></div>
+      <div style="font-size:10px; color:var(--vip-gold); font-weight:bold;">
+        <i class="fa-solid fa-network-wired"></i> আইপি: <span id="kycDetectedIp">লোডিং...</span>
+      </div>
+    </div>
+
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;"><i class="fa-solid fa-envelope-circle-check"></i> রেজিস্টার্ড ভেরিফাইড জিমেইল (লকড):</label>
+    <input type="email" id="verifyLockedEmailInput" class="input-field" readonly style="opacity:0.8; cursor:not-allowed; background:rgba(0,0,0,0.4);">
+
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">আপনার আসল নাম (NID/সনদ অনুযায়ী):</label>
+    <input type="text" id="verifyRealNameInput" class="input-field" placeholder="পুরো নাম">
+
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">WhatsApp মোবাইল নম্বর (কোড ও SMS যাবে):</label>
+    <input type="text" id="verifyPhoneWhatsappInput" class="input-field" placeholder="যেমন: +88017XXXXXXXX">
+
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">NID বা জাতীয় পরিচয়পত্র নম্বর:</label>
+    <input type="text" id="verifyNidInput" class="input-field" placeholder="NID নম্বর (যদি থাকে)">
+
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">জন্মতারিখ (NID কার্ড না থাকলে বাধ্যতামূলক):</label>
+    <input type="date" id="verifyDobInput" class="input-field" style="color:var(--text-main);">
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
+      <div>
+        <label style="font-size:10px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:3px;"><i class="fa-solid fa-id-card"></i> সামনের ছবি (Front):</label>
+        <input type="file" id="verifyNidFrontInput" accept="image/*" class="input-field" style="height:38px; font-size:10px; padding:4px;">
+      </div>
+      <div>
+        <label style="font-size:10px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:3px;"><i class="fa-solid fa-id-card"></i> পেছনের ছবি (Back):</label>
+        <input type="file" id="verifyNidBackInput" accept="image/*" class="input-field" style="height:38px; font-size:10px; padding:4px;">
+      </div>
+    </div>
+
+    <div id="otpInputSection" style="display:none; margin-bottom:12px; background:rgba(253,224,71,0.08); border:1px solid var(--vip-gold); border-radius:12px; padding:10px;">
+      <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">
+        <i class="fa-brands fa-whatsapp" style="color:#10b981;"></i> হোয়াটসঅ্যাপে প্রাপ্ত অ্যাক্টিভেশন কোডটি দিন:
+      </label>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="verifyOtpCodeInput" class="input-field" placeholder="কোডটি লিখুন..." style="margin-bottom:0;">
+        <button class="top-btn" onclick="submitOtpVerification()" style="background:#10b981; color:#000; height:44px; padding:0 12px; border-radius:14px;">যাচাই</button>
+      </div>
+    </div>
+
+    <button class="auth-btn" style="background:#10b981; color:#000;" id="btnSubmitKYC" onclick="submitVerificationForm()">
+      <i class="fa-solid fa-paper-plane"></i> ভেরিফিকেশন ও আইপি রিকোয়েস্ট পাঠান
+    </button>
+  </div>
+</div>
+
+<!-- 🌟 সম্পূর্ণ অ্যাডমিন কন্ট্রোল সেন্টার (KYC, রিপোর্ট, রেট/নিয়ম, অ্যালার্ট, ইন-অ্যাপ ভিডিও) 🌟 -->
+<div class="modal-popup-overlay" id="adminControlPanelModal">
+  <div class="modal-popup-card" style="max-width:560px; border-color:var(--vip-gold); text-align:left;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-user-gear" style="color:var(--vip-gold);"></i> অ্যাডমিন ফুল কন্ট্রোল প্যানেল</span>
+      <span onclick="closeAdminControlModal()" style="cursor:pointer; font-size:22px; color:#ef4444;">&times;</span>
+    </div>
+
+    <div class="filter-tab-row">
+      <button class="filter-pill-btn active" id="admTabKycBtn" onclick="switchAdminSubTab('kyc')">KYC ও আইপি</button>
+      <button class="filter-pill-btn" id="admTabReportsBtn" onclick="switchAdminSubTab('reports')">রিপোর্ট</button>
+      <button class="filter-pill-btn" id="admTabRatesBtn" onclick="switchAdminSubTab('rates')">রেট ও নিয়ম</button>
+      <button class="filter-pill-btn" id="admTabNotifBtn" onclick="switchAdminSubTab('notifs')">অ্যালার্ট পাঠান</button>
+      <button class="filter-pill-btn" id="admTabVideoBtn" onclick="switchAdminSubTab('videos')">ভিডিও ও গাইড</button>
+    </div>
+
+    <!-- ১. KYC তালিকা -->
+    <div id="adminKycListContainer" style="max-height:370px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
+
+    <!-- ২. রিপোর্ট তালিকা -->
+    <div id="adminReportsListContainer" style="max-height:370px; overflow-y:auto; display:none; flex-direction:column; gap:10px;"></div>
+
+    <!-- ৩. অ্যাডমিন রেট, নিয়ম ও আপডেট হাব ম্যানেজার -->
+    <div id="adminRatesControlContainer" style="max-height:390px; overflow-y:auto; display:none; flex-direction:column; gap:10px;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:10px;">
+        <b style="font-size:12px; color:var(--vip-gold);">⏰ কাজের সময়সূচি ও লাইভ আপডেট টেক্সট:</b>
+        <input type="text" id="admScheduleInput" class="input-field" style="margin-top:6px;" placeholder="যেমন: সকাল ৯টা - রাত ১২টা আইডি নেওয়া হচ্ছে...">
+        <button class="auth-btn" style="height:36px; font-size:11px;" onclick="adminSaveWorkSchedule()">সময়সূচি আপডেট করুন</button>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:10px;">
+        <b style="font-size:12px; color:var(--vip-gold);">➕ নতুন অ্যাকাউন্ট রেট ও নিয়ম যোগ করুন:</b>
+        <input type="text" id="admRateCatName" class="input-field" style="margin-top:6px;" placeholder="ক্যাটাগরি নাম (যেমন: Facebook 2FA Old)">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          <input type="number" id="admRateBdt" class="input-field" placeholder="রেট টাকায় (যেমন: 120)">
+          <input type="text" id="admRateCalcNote" class="input-field" placeholder="হিসাব (যেমন: ১০টি = ১,২০০৳)">
+        </div>
+        <textarea id="admRateRulesText" class="input-field" style="height:64px; padding:8px; resize:none;" placeholder="কাজের শর্ত/নিয়ম (যেমন: রিকভারি মেইল ফাঁকা থাকতে হবে, 2FA চালু থাকতে হবে...)"></textarea>
+        <input type="text" id="admRateFormUrl" class="input-field" placeholder="সাবমিশন ফর্ম লিংক (ঐচ্ছিক)">
+        <button class="auth-btn" style="height:36px; font-size:11px; background:#10b981;" onclick="adminAddRateRule()">রেট ও নিয়ম সেভ করুন</button>
+      </div>
+      <div id="admExistingRatesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+    <!-- ৪. অ্যাডমিন নোটিফিকেশন / অ্যালার্ট সেন্ডার -->
+    <div id="adminNotifSenderContainer" style="max-height:390px; overflow-y:auto; display:none; flex-direction:column; gap:10px;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:12px;">
+        <b style="font-size:12px; color:var(--vip-gold);">🔔 ইউজারদের অ্যালার্ট / নোটিফিকেশন পাঠান:</b>
+        <label style="font-size:10px; color:var(--text-muted); display:block; margin-top:6px;">ধরন নির্বাচন করুন:</label>
+        <select id="admNotifType" class="input-field">
+          <option value="issue">🔴 আইডি নষ্ট / সমস্যা আপডেট (Issue)</option>
+          <option value="pending">🟡 পেন্ডিং / প্রসেসিং / রিপোর্ট আপডেট (Pending)</option>
+          <option value="success">🟢 সফল সেল / পেমেন্ট / ভেরিফিকেশন সাক্সেস (Success)</option>
+        </select>
+        <input type="text" id="admNotifTargetUid" class="input-field" placeholder="ইউজার UID (সবার জন্য পাঠাতে চাইলে 'global' লিখুন)" value="global">
+        <input type="text" id="admNotifTitle" class="input-field" placeholder="শিরোনাম (যেমন: Facebook আইডি আপডেট)">
+        <textarea id="admNotifBody" class="input-field" style="height:70px; padding:8px; resize:none;" placeholder="বিস্তারিত বার্তা লিখুন..."></textarea>
+        <button class="auth-btn" style="height:38px;" onclick="adminSendNotificationAlert()"><i class="fa-solid fa-paper-plane"></i> অ্যালার্ট পাঠান</button>
+      </div>
+    </div>
+
+    <!-- ৫. অ্যাডমিন ইন-অ্যাপ ভিডিও ও হোম গাইড ম্যানেজার -->
+    <div id="adminVideoControlContainer" style="max-height:390px; overflow-y:auto; display:none; flex-direction:column; gap:10px;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:10px;">
+        <b style="font-size:12px; color:var(--vip-gold);">🎬 হোম স্ক্রিনের নিচের মেইন YouTube গাইড ও Do's/Don'ts:</b>
+        <input type="text" id="admHomeYoutubeUrl" class="input-field" style="margin-top:6px;" placeholder="YouTube ভিডিও লিংক (হোম নিচের গাইডের জন্য)">
+        <textarea id="admHomeDosInput" class="input-field" style="height:54px; padding:8px; resize:none;" placeholder="কী করবেন (Do's)..."></textarea>
+        <textarea id="admHomeDontsInput" class="input-field" style="height:54px; padding:8px; resize:none;" placeholder="কী করবেন না (Don'ts)..."></textarea>
+        <button class="auth-btn" style="height:36px; font-size:11px;" onclick="adminSaveHomeGuideConfig()">হোম গাইড আপডেট করুন</button>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:10px;">
+        <b style="font-size:12px; color:var(--vip-gold);">📹 ইন-অ্যাপ ভিডিও বাটনের জন্য নতুন ভিডিও যুক্ত করুন:</b>
+        <input type="text" id="admInAppVidTitle" class="input-field" style="margin-top:6px;" placeholder="ভিডিও শিরোনাম">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          <select id="admInAppVidCategory" class="input-field">
+            <option value="work">কাজ করার ভিডিও (Work)</option>
+            <option value="verify">ভেরিফিকেশন ভিডিও (Verify)</option>
+            <option value="general">সাধারণ গাইড (General)</option>
+          </select>
+          <select id="admInAppVidType" class="input-field">
+            <option value="youtube">YouTube লিংক</option>
+            <option value="direct">ডাইরেক্ট MP4 ভিডিও লিংক</option>
+          </select>
+        </div>
+        <input type="text" id="admInAppVidUrl" class="input-field" placeholder="YouTube বা ডাইরেক্ট ভিডিও URL পেস্ট করুন">
+        <button class="auth-btn" style="height:36px; font-size:11px; background:#10b981;" onclick="adminAddInAppVideo()">ইন-অ্যাপ ভিডিও যোগ করুন</button>
+      </div>
+      <div id="admInAppVideoList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🌟 রেফার কোড সার্চ ও মেম্বার টিম চেকার মোডাল 🌟 -->
+<div class="modal-popup-overlay" id="referralSearchModal">
+  <div class="modal-popup-card" style="max-width:440px;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-users-viewfinder" style="color:var(--vip-gold);"></i> রেফার কোড সার্চ ও টিম লিস্ট</span>
+      <span onclick="closeReferralSearchModal()" style="cursor:pointer; font-size:20px;">&times;</span>
+    </div>
+    <div style="position:relative; margin-bottom:12px;">
+      <input type="text" id="searchReferralCodeInput" class="input-field" placeholder="রেফার কোড লিখুন (যেমন: ABP1000)..." style="padding-right:75px; text-transform:uppercase;">
+      <button onclick="handleSearchReferralCode()" style="position:absolute; right:4px; top:4px; height:36px; padding:0 14px; background:var(--vip-gold); border:none; border-radius:12px; font-weight:bold; cursor:pointer;">খুঁজুন</button>
+    </div>
+    <div id="referralSearchResultSummary" style="font-size:12px; color:var(--vip-gold); font-weight:bold; margin-bottom:10px;"></div>
+    <div id="referralMembersListContainer" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
   </div>
 </div>
 
@@ -434,21 +840,45 @@ body{
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 <div class="sidebar-drawer" id="sidebarDrawer">
   <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--glass-border); padding-bottom:12px; margin-bottom:10px;">
-    <div style="font-size:16px; font-weight:900; color:var(--vip-gold);"><i class="fa-solid fa-crown"></i> <span>ভিআইপি মেনু</span></div>
+    <div style="font-size:16px; font-weight:900; color:var(--vip-gold);"><i class="fa-solid fa-crown"></i> <span>নবাবপুর VIP মেনু</span></div>
     <button class="top-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="side-item" onclick="openRateRulesHubModal(); toggleSidebar();" style="border:1.5px solid var(--vip-gold); background:var(--nawab-gold-soft);">
+    <i class="fa-solid fa-scale-balanced" style="color:var(--vip-gold); font-size:18px;"></i> 
+    <span style="color:var(--vip-gold); font-weight:900;">অ্যাকাউন্ট রেট, নিয়ম ও আপডেট</span>
+  </div>
+  <div class="side-item" onclick="openNotificationCenter(); toggleSidebar();">
+    <i class="fa-solid fa-bell" style="color:#f59e0b; font-size:18px;"></i> 
+    <span>নোটিফিকেশন ও অ্যালার্ট</span>
+  </div>
+  <div class="side-item" onclick="openInAppVideoModal('general'); toggleSidebar();">
+    <i class="fa-solid fa-circle-play" style="color:#ef4444; font-size:18px;"></i> 
+    <span>ইন-অ্যাপ ভিডিও গাইড</span>
+  </div>
+  <div class="side-item" onclick="openVerifyModal(); toggleSidebar();" style="border:1.5px solid #10b981; background:rgba(16,185,129,0.15);">
+    <i class="fa-solid fa-circle-check" style="color:#10b981; font-size:18px;"></i> 
+    <span style="color:#10b981; font-weight:900;">একাউন্ট ভেরিফাই (KYC ও আইপি)</span>
+  </div>
+  <div class="side-item" id="adminDrawerItem" onclick="openAdminControlModal(); toggleSidebar();" style="display:none; border:1.5px solid var(--vip-gold); background:rgba(245,158,11,0.2);">
+    <i class="fa-solid fa-screwdriver-wrench" style="color:var(--vip-gold); font-size:18px;"></i> 
+    <span style="color:var(--vip-gold); font-weight:900;">অ্যাডমিন কন্ট্রোল সেন্টার</span>
   </div>
   <div class="side-item" onclick="openSpinModal(); toggleSidebar();" style="border:1.5px dashed var(--vip-gold); background:rgba(245,158,11,0.15);">
     <i class="fa-solid fa-dharmachakra" style="color:var(--vip-gold); font-size:18px;"></i> 
     <span style="color:var(--vip-gold); font-weight:900;">🎡 ডেইলি লাকি স্পিন ও বোনাস</span>
   </div>
+  <div class="side-item" onclick="openReferralSearchModal(); toggleSidebar();">
+    <i class="fa-solid fa-users-viewfinder" style="color:#60a5fa; font-size:18px;"></i> 
+    <span>রেফার কোড টিম সার্চ</span>
+  </div>
   <div class="side-item" onclick="switchMainTab('telegramGroupTab'); toggleSidebar();"><i class="fa-solid fa-comments" style="color:var(--vip-gold); font-size:18px;"></i> <span>ABP মেগা কমিউনিটি (চ্যাট ও কল)</span></div>
-  <div class="side-item" onclick="switchMainTab('googleSheetScreen'); toggleSidebar();"><i class="fa-solid fa-table" style="color:#10b981; font-size:18px;"></i> <span>গুগল শিট হাব (Google Sheet Data)</span></div>
+  <div class="side-item" onclick="switchMainTab('googleSheetScreen'); toggleSidebar();"><i class="fa-solid fa-table" style="color:#10b981; font-size:18px;"></i> <span>গুগল শিট হাব (Sheet Data)</span></div>
   <div class="side-item" onclick="switchMainTab('referralLeaderboardScreen'); toggleSidebar();"><i class="fa-solid fa-ranking-star" style="color:#60a5fa;"></i> <span>উইকলি রেফারেল লিডারবোর্ড</span></div>
   <div class="side-item" onclick="openReportModal(); toggleSidebar();"><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444; font-size:18px;"></i> <span>ইউজার বা একাউন্ট রিপোর্ট</span></div>
   <div class="side-item" onclick="switchMainTab('submitTab'); toggleSidebar();"><i class="fa-solid fa-cloud-arrow-up" style="color:#10b981;"></i> <span>অ্যাকাউন্ট সেল দিন</span></div>
   <div class="side-item" onclick="switchMainTab('withdrawScreen'); toggleSidebar();"><i class="fa-solid fa-money-bill-transfer" style="color:var(--vip-gold);"></i> <span>টাকা উত্তোলন (উইথড্র)</span></div>
   <div class="side-item" onclick="switchMainTab('soldAccountsScreen'); toggleSidebar();"><i class="fa-solid fa-clock-rotate-left" style="color:#60a5fa;"></i> <span>বিক্রি হিস্ট্রি</span></div>
-  <div class="side-item" onclick="switchMainTab('videoTutorialScreen'); toggleSidebar();"><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> <span>ভিডিও টিউটোরিয়াল</span></div>
+  <div class="side-item" onclick="switchMainTab('videoTutorialScreen'); toggleSidebar();"><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> <span>YouTube টিউটোরিয়াল হাব</span></div>
   <div class="side-item" onclick="openProfileEditModal(); toggleSidebar();"><i class="fa-solid fa-user-pen" style="color:#f59e0b;"></i> <span>নাম ও ছবি এডিট করুন</span></div>
   <div class="side-item" onclick="openGiftModal(); toggleSidebar();"><i class="fa-solid fa-gift" style="color:#ec4899;"></i> <span>গিফট কোড রিডিম</span></div>
   <div class="side-item" onclick="openReferModal(); toggleSidebar();"><i class="fa-solid fa-users" style="color:#10b981;"></i> <span>রেফার ও ইনকাম</span></div>
@@ -457,7 +887,7 @@ body{
   <div class="side-item" onclick="handleLogout()" style="color:#ef4444;"><i class="fa-solid fa-right-from-bracket"></i> <span>লগআউট</span></div>
 </div>
 
-<!-- অথেনটিকেশন ও গুগল সাইন-ইন মোডাল -->
+<!-- অথেনটিকেশন ও সাইন-ইন মোডাল -->
 <div class="auth-container" id="authContainer" style="display:none; position:fixed; inset:0; z-index:100000; background:rgba(7,4,14,0.96); backdrop-filter:blur(30px); align-items:center; justify-content:center; padding:20px;">    
   <div class="modal-popup-card" id="loginCard">    
     <img src="https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png" class="topbar-logo" style="width:65px; height:65px; margin:0 auto 12px;">
@@ -499,10 +929,6 @@ body{
     </div>
     
     <button class="auth-btn" onclick="handleSignUp()"><i class="fa-solid fa-user-plus"></i> একাউন্ট খুলুন ও কোড পাঠান</button>
-    <button class="auth-btn google-btn" onclick="handleGoogleSignIn()">
-      <svg style="width:18px; height:18px;" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      <span>গুগল দিয়ে দ্রুত সাইন-আপ</span>
-    </button>
     <div style="font-size:11px; color:var(--text-muted); margin-top:14px;">
       ইতিমধ্যে একাউন্ট আছে? <span style="color:var(--vip-gold); cursor:pointer;" onclick="toggleAuth('login')">লগইন</span>
     </div>
@@ -532,82 +958,164 @@ body{
   <div class="brand-wrap">
     <button class="top-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
     <img src="https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png" class="topbar-logo">
-    <div class="logo">Account Bazar Pro</div>    
+    <div class="logo">ABP VIP Gold</div>    
   </div>
-  <div style="display:flex; gap:5px; align-items:center;">
+  <div style="display:flex; gap:4px; align-items:center;">
+    <button class="top-btn" onclick="openNotificationCenter()" title="নোটিফিকেশন ও অ্যালার্ট" style="color:var(--vip-gold);">
+      <i class="fa-solid fa-bell"></i>
+      <span class="notif-badge-dot" id="topNotifBadge" style="top:-4px; right:-4px; min-width:15px; height:15px; font-size:8px;">0</span>
+    </button>
+    <button class="top-btn" onclick="openVerifyModal()" style="color:#10b981; border-color:#10b981;"><i class="fa-solid fa-user-check"></i> KYC</button>
+    <button class="top-btn" id="adminControlEntryBtn" onclick="openAdminControlModal()" style="display:none; color:var(--vip-gold); border-color:var(--vip-gold);"><i class="fa-solid fa-crown"></i> অ্যাডমিন</button>
     <button class="top-btn" onclick="openSpinModal()" style="color:var(--vip-gold); border-color:var(--vip-gold); animation:pulseGlow 2s infinite;"><i class="fa-solid fa-dharmachakra"></i> স্পিন</button>
     <button class="top-btn" onclick="toggleLanguage()" id="langToggleBtn" style="color:var(--vip-gold);"><i class="fa-solid fa-globe"></i> EN</button>
-    <button class="top-btn" onclick="switchMainTab('googleSheetScreen')" title="গুগল শিট হাব" style="color:#10b981;"><i class="fa-solid fa-table"></i> <span>শিট</span></button>
     <button class="top-btn" onclick="toggleTheme()" id="themeToggleBtn">🌙</button>
-    <button class="top-btn" onclick="switchMainTab('telegramGroupTab')" title="মেগা কমিউনিটি"><i class="fa-solid fa-comments" style="color:var(--vip-gold);"></i></button>
     <button class="top-btn" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i></button>
   </div>    
 </div>    
 
 <!-- 🌟 ১. হোম স্ক্রিন 🌟 -->
 <div class="screen active" id="home">
-  <div class="glass-panel" style="padding:10px 14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-    <span style="font-size:10px; font-weight:bold; background:var(--vip-gold); color:#000; padding:3px 8px; border-radius:8px; white-space:nowrap;"><i class="fa-solid fa-bullhorn"></i> <span>নোটিশ</span></span>
+  <!-- ভেরিফিকেশন ও আইপি অ্যালার্ট প্যানেল -->
+  <div class="glass-panel" style="padding:11px 13px; margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;">
+    <div style="display:flex; align-items:center; gap:9px;">
+      <img src="https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png" style="width:36px; height:36px; border-radius:50%; border:1.5px solid var(--vip-gold);">
+      <div>
+        <div style="font-size:12px; font-weight:900;" id="homeUserVerifyText">একাউন্ট ভেরিফিকেশন: বাকি আছে ⏳</div>
+        <div style="font-size:10px; color:var(--text-muted);">আইপি: <b id="homeIpStatusText" style="color:#ef4444;">ইনঅ্যাক্টিভ</b> | WhatsApp কোড সুবিধা</div>
+      </div>
+    </div>
+    <button class="status-pill st-pending" id="homeVerifyActionBtn" onclick="openVerifyModal()"><i class="fa-solid fa-circle-check"></i> ভেরিফাই</button>
+  </div>
+
+  <!-- নোটিশ বার -->
+  <div class="glass-panel" style="padding:9px 13px; margin-bottom:11px; display:flex; align-items:center; gap:8px;">
+    <span style="font-size:10px; font-weight:bold; background:var(--nawab-gold-grad); color:#000; padding:3px 8px; border-radius:8px; white-space:nowrap;"><i class="fa-solid fa-bullhorn"></i> <span>নোটিশ</span></span>
     <marquee style="font-size:12px; color:var(--text-main);" id="scrollingNoticeText">নোটিশ লোড হচ্ছে...</marquee>
   </div>
 
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:0 4px;">
-    <div class="geo-info-tag" id="userLocationBadge">
-      <i class="fa-solid fa-earth-americas"></i> <span id="detectedGeoLocation">লোকেশন শনাক্ত হচ্ছে...</span>
+  <!-- 🌟 নতুন কুইক হাব অ্যাকশন বাটন (রেট/নিয়ম, নোটিফিকেশন, ভিডিও) 🌟 -->
+  <div class="vip-hub-actions-grid">
+    <div class="vip-hub-btn" onclick="openRateRulesHubModal()">
+      <i class="fa-solid fa-scale-balanced" style="color:var(--vip-gold);"></i>
+      <span>রেট, নিয়ম ও আপডেট</span>
     </div>
-    <span style="font-size:10px; color:#10b981; font-weight:bold;"><i class="fa-solid fa-signal"></i> লাইভ সিস্টেম এক্টিভ</span>
+    <div class="vip-hub-btn" onclick="openNotificationCenter()">
+      <span class="notif-badge-dot" id="homeNotifBadge">0</span>
+      <i class="fa-solid fa-bell" style="color:#f59e0b;"></i>
+      <span>অ্যালার্ট ও নোটিশ</span>
+    </div>
+    <div class="vip-hub-btn" onclick="openInAppVideoModal('general')">
+      <i class="fa-solid fa-circle-play" style="color:#ef4444;"></i>
+      <span>ইন-অ্যাপ ভিডিও গাইড</span>
+    </div>
+  </div>
+
+  <!-- 🌟 নবাবপুর গোল্ড ফিনটেক ব্যালেন্স ও আর্নিং হাব 🌟 -->
+  <div class="nawab-fintech-wallet">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <i class="fa-solid fa-crown" style="color:var(--vip-gold); font-size:16px;"></i>
+        <b style="font-size:13px; color:var(--vip-gold);">নবাবপুর VIP গোল্ডেন ভল্ট</b>
+      </div>
+      <div class="currency-switch-pill">
+        <span class="curr-opt active" id="currBtnBdt" onclick="setDisplayCurrency('BDT')">৳ BDT</span>
+        <span class="curr-opt" id="currBtnUsd" onclick="setDisplayCurrency('USD')">$ USD</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:12px; gap:8px;">
+      <div>
+        <div style="font-size:10px; color:var(--text-muted); font-weight:700;">উত্তোলনযোগ্য মেইন ব্যালেন্স</div>
+        <div class="fintech-hero-amount"><span id="valWithdrawableBal">৳ 0.00</span></div>
+        <div style="font-size:10px; color:#10b981; font-weight:700; margin-top:2px;" id="valSecondaryCurrencyNote">≈ $ 0.00 USD (1$ = ৳120)</div>
+      </div>
+      <span class="status-pill st-pending" id="userVerificationBadge" onclick="openVerifyModal()"><i class="fa-solid fa-user-shield"></i> মেম্বার</span>
+    </div>
+
+    <!-- মোট আয় ও বিজয়ী হাইলাইট স্ট্রিপ -->
+    <div class="fintech-highlight-strip">
+      <div>
+        <div style="font-size:10px; color:var(--vip-gold); font-weight:800;"><i class="fa-solid fa-trophy"></i> মোট সফল আয় ও বোনাস</div>
+        <div style="font-size:13px; font-weight:900; color:var(--text-main); margin-top:2px;">
+          <span id="valLifetimeTotalEarned">৳ 0.00</span> • <span id="cntSoldApproved" style="color:#10b981;">০ টি</span> সেল
+        </div>
+      </div>
+      <button class="top-ad-toggle-btn" style="padding:5px 10px; font-size:10px;" onclick="openInAppVideoModal('general')">
+        <i class="fa-solid fa-play"></i> প্রুফ ও গাইড
+      </button>
+    </div>
+
+    <div class="balance-matrix-grid">
+      <div class="balance-tile">
+        <div class="lbl">মোট সফল উত্তোলন</div>
+        <div class="val" style="color:#10b981;" id="valTotalWithdrawn">৳ 0.00</div>
+      </div>
+      <div class="balance-tile">
+        <div class="lbl">রেফারেল আর্নিং</div>
+        <div class="val" style="color:#ec4899;" id="valTotalRefBonus">৳ 0.00</div>
+      </div>
+      <div class="balance-tile">
+        <div class="lbl">আইপি অ্যাড্রেস</div>
+        <div class="val" style="color:#60a5fa; font-size:12px; margin-top:4px;" id="displayUserLiveIp">কানেক্টিং...</div>
+      </div>
+      <div class="balance-tile">
+        <div class="lbl">লোকেশন</div>
+        <div class="val" style="color:var(--vip-gold); font-size:11px; margin-top:4px;" id="detectedGeoLocation">শনাক্ত হচ্ছে...</div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:8px;">
+      <button class="auth-btn" style="height:40px; padding:0 14px; font-size:12px;" onclick="switchMainTab('withdrawScreen')"><i class="fa-solid fa-money-bill-transfer"></i> <span>টাকা তুলুন</span></button>
+      <button class="auth-btn" style="height:40px; padding:0 14px; font-size:12px; background:#10b981; color:#000;" onclick="switchMainTab('submitTab')"><i class="fa-solid fa-cloud-arrow-up"></i> <span>অ্যাকাউন্ট সেল দিন</span></button>
+    </div>
   </div>
 
   <!-- লাইভ অ্যাডমিন সাপোর্ট বার -->
-  <div class="glass-panel" style="border: 2px solid var(--vip-gold); padding:14px;">
+  <div class="glass-panel" style="border: 1.5px solid var(--vip-gold); padding:13px;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <span style="width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 10px #10b981;"></span>
-        <b style="color:var(--vip-gold); font-size:14px;"><i class="fa-solid fa-headset"></i> <span>সরাসরি অ্যাডমিন সাপোর্ট</span></b>
+        <span style="width:10px; height:10px; border-radius:50%; background:#10b981; box-shadow:0 0 10px #10b981;"></span>
+        <b style="color:var(--vip-gold); font-size:13px;"><i class="fa-solid fa-headset"></i> <span>সরাসরি অ্যাডমিন সাপোর্ট</span></b>
       </div>
       <span class="status-pill st-approved">Online</span>
     </div>
     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
       <button class="auth-btn" style="height:36px; font-size:11px; background:#10b981; color:#000;" onclick="callAdminDirect('audio')"><i class="fa-solid fa-phone"></i> <span>অডিও কল</span></button>
       <button class="auth-btn" style="height:36px; font-size:11px; background:#3b82f6; color:#fff;" onclick="callAdminDirect('video')"><i class="fa-solid fa-video"></i> <span>ভিডিও কল</span></button>
-      <button class="auth-btn" style="height:36px; font-size:11px; background:var(--primary); color:#000;" onclick="chatWithAdminSupport()"><i class="fa-solid fa-comment-dots"></i> <span>মেসেজ</span></button>
-    </div>
-  </div>
-
-  <!-- ব্যালেন্স হাব -->
-  <div class="glass-panel">
-    <div class="card-title">
-      <span><i class="fa-solid fa-wallet"></i> <span>গোল্ডেন ব্যালেন্স হাব</span></span>
-      <span class="status-pill" id="userVerificationBadge"><i class="fa-solid fa-user-shield"></i> মেম্বার</span>
-    </div>
-    <div class="balance-matrix-grid">
-      <div class="balance-tile">
-        <div class="lbl">উত্তোলনযোগ্য ব্যালেন্স</div>
-        <div class="val" style="color:var(--vip-gold);">৳ <span id="valWithdrawableBal">0.00</span></div>
-      </div>
-      <div class="balance-tile">
-        <div class="lbl">মোট সফল উত্তোলন</div>
-        <div class="val" style="color:#10b981;">৳ <span id="valTotalWithdrawn">0.00</span></div>
-      </div>
-      <div class="balance-tile">
-        <div class="lbl">মোট বিক্রি সম্পন্ন</div>
-        <div class="val" style="color:#10b981;" id="cntSoldApproved">0 টি</div>
-      </div>
-      <div class="balance-tile">
-        <div class="lbl">পেন্ডিং সেল আইডি</div>
-        <div class="val" style="color:#ec4899;" id="cntPendingSub">0 টি</div>
-      </div>
-    </div>
-    <div style="display:flex; justify-content:center; gap:8px;">
-      <button class="auth-btn" style="height:38px; padding:0 16px; font-size:12px;" onclick="switchMainTab('withdrawScreen')"><i class="fa-solid fa-money-bill-transfer"></i> <span>টাকা তুলুন (উইথড্র)</span></button>
-      <button class="auth-btn" style="height:38px; padding:0 16px; font-size:12px; background:#10b981; color:#000;" onclick="switchMainTab('submitTab')"><i class="fa-solid fa-cloud-arrow-up"></i> <span>অ্যাকাউন্ট সেল দিন</span></button>
+      <button class="auth-btn" style="height:36px; font-size:11px;" onclick="chatWithAdminSupport()"><i class="fa-solid fa-comment-dots"></i> <span>মেসেজ</span></button>
     </div>
   </div>
 
   <!-- সেল রেট কার্ড -->
   <div class="glass-panel">
-    <div class="card-title"><i class="fa-solid fa-tags"></i> <span>আমরা যেসব অ্যাকাউন্ট কিনি (সেল রেট)</span></div>
+    <div class="card-title">
+      <span><i class="fa-solid fa-tags"></i> <span>আমরা যেসব অ্যাকাউন্ট কিনি</span></span>
+      <span style="font-size:10px; color:#10b981; cursor:pointer;" onclick="openRateRulesHubModal()">সব নিয়ম ও রেট দেখুন →</span>
+    </div>
     <div id="homeAccountRatesGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;"></div>
+  </div>
+
+  <!-- 🌟 নিচের YouTube ভিডিও গাইড ও কাজের নিয়ম/সময়সূচি 🌟 -->
+  <div class="glass-panel" style="border:2px solid var(--vip-gold);">
+    <div class="card-title">
+      <span><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> <span>কাজের নিয়ম, সময়সূচি ও YouTube গাইড</span></span>
+      <button class="top-btn" onclick="openInAppVideoModal('work')" style="color:#ef4444; border-color:#ef4444;"><i class="fa-solid fa-expand"></i> বড় স্ক্রিন</button>
+    </div>
+
+    <div id="homeWorkRulesBox" style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:11px;">
+      <div style="color:#10b981; font-weight:800; margin-bottom:4px;"><i class="fa-solid fa-check-circle"></i> কী করবেন (Do's):</div>
+      <div id="homeDosText" style="color:var(--text-main); margin-bottom:8px; line-height:1.45;">• অ্যাকাউন্টের সঠিক তথ্য, 2FA কোড এবং নির্ধারিত ফরমেট অনুযায়ী সাবমিট করুন।</div>
+      <div style="color:#ef4444; font-weight:800; margin-bottom:4px;"><i class="fa-solid fa-ban"></i> কী করবেন না (Don'ts):</div>
+      <div id="homeDontsText" style="color:var(--text-muted); margin-bottom:8px; line-height:1.45;">• ভুয়া, নষ্ট বা ডুপ্লিকেট আইডি সাবমিট করবেন না—এতে ব্যালেন্স হোল্ড বা বাতিল হতে পারে।</div>
+      <div style="border-top:1px dashed var(--glass-border); padding-top:6px; color:var(--vip-gold); font-weight:800;">
+        <i class="fa-regular fa-clock"></i> সময়সূচি: <span id="homeScheduleSummaryText" style="color:var(--text-main); font-weight:600;">সকাল ৯:০০ - রাত ১২:০০ (লাইভ পেমেন্ট ও চেকিং)</span>
+      </div>
+    </div>
+
+    <div style="width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1.5px solid var(--vip-gold); background:#000;">
+      <iframe id="homeBottomYoutubeIframe" src="https://www.youtube.com/embed/dQw4w9WgXcQ" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+    </div>
   </div>
 </div>
 
@@ -658,17 +1166,17 @@ body{
       <label for="tgImageFileInput" class="tg-action-icon-btn" title="ছবি পাঠান"><i class="fa-solid fa-image"></i></label>
       <input type="file" id="tgImageFileInput" accept="image/*" style="display:none;" onchange="handleGroupImageUpload(event)">
       
-      <label for="tgCameraCaptureInput" class="tg-action-icon-btn" title="ক্যামেরা চালু করে ছবি তুলুন"><i class="fa-solid fa-camera" style="color:#10b981;"></i></label>
+      <label for="tgCameraCaptureInput" class="tg-action-icon-btn" title="ক্যামেরা"><i class="fa-solid fa-camera" style="color:#10b981;"></i></label>
       <input type="file" id="tgCameraCaptureInput" accept="image/*" capture="environment" style="display:none;" onchange="handleGroupImageUpload(event)">
 
-      <label for="tgDocumentFileInput" class="tg-action-icon-btn" title="ফাইল পাঠান"><i class="fa-solid fa-paperclip"></i></label>
+      <label for="tgDocumentFileInput" class="tg-action-icon-btn" title="ফাইল"><i class="fa-solid fa-paperclip"></i></label>
       <input type="file" id="tgDocumentFileInput" style="display:none;" onchange="handleGroupDocumentUpload(event)">
 
-      <button class="tg-action-icon-btn" id="tgVoiceRecordBtn" onclick="toggleVoiceRecord()" title="ভয়েস রেকর্ড শুরু/বন্ধ"><i class="fa-solid fa-microphone" id="tgMicIcon"></i></button>
+      <button class="tg-action-icon-btn" id="tgVoiceRecordBtn" onclick="toggleVoiceRecord()" title="ভয়েস রেকর্ড"><i class="fa-solid fa-microphone" id="tgMicIcon"></i></button>
 
       <input type="text" id="tgTextInput" class="input-field" style="margin-bottom:0; flex:1; height:38px; border-radius:18px;" placeholder="মেসেজ লিখুন..." onkeydown="if(event.key==='Enter')sendTelegramGroupMessage()">
       
-      <button onclick="sendTelegramGroupMessage()" style="width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, #fde047, #f59e0b); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#000;">
+      <button onclick="sendTelegramGroupMessage()" style="width:38px; height:38px; border-radius:50%; background:var(--nawab-gold-grad); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#000;">
         <i class="fa-solid fa-paper-plane"></i>
       </button>
     </div>
@@ -719,9 +1227,9 @@ body{
       <span><i class="fa-solid fa-wallet"></i> <span>টাকা উত্তোলন (উইথড্র)</span></span>
       <button class="top-btn" onclick="switchMainTab('home')"><i class="fa-solid fa-arrow-left"></i></button>
     </div>
-    <div style="background:rgba(245, 158, 11, 0.12); border:1.5px solid var(--vip-gold); border-radius:16px; padding:14px; margin-bottom:14px; text-align:center;">
+    <div style="background:var(--nawab-gold-soft); border:1.5px solid var(--vip-gold); border-radius:16px; padding:14px; margin-bottom:14px; text-align:center;">
       <div style="font-size:11px; color:var(--text-muted); font-weight:700;">আপনার বর্তমান ব্যালেন্স:</div>
-      <div style="font-size:26px; font-weight:900; color:var(--vip-gold); margin-top:4px;">৳ <span id="wdScreenCurrentBal">0.00</span></div>
+      <div style="font-size:26px; font-weight:900; color:var(--vip-gold); margin-top:4px;"><span id="wdScreenCurrentBal">৳ 0.00</span></div>
     </div>
     
     <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">পেমেন্ট মেথড নির্বাচন করুন:</label>
@@ -756,7 +1264,7 @@ body{
   </div>
 </div>
 
-<!-- 🌟 ৬. ডেইলি স্পিন ও লাকি বক্স মোডাল 🌟 -->
+<!-- 🌟 ৬. ডেইলি স্পিন মোডাল 🌟 -->
 <div class="modal-popup-overlay" id="spinWheelModal">
   <div class="modal-popup-card" style="border-color:var(--vip-gold);">
     <div class="card-title">
@@ -768,7 +1276,7 @@ body{
       <canvas id="mainSpinCanvas" width="250" height="250"></canvas>
     </div>
     <div id="spinRewardDisplayBox" style="font-size:14px; font-weight:900; color:var(--vip-gold); margin:10px 0;">
-      ১৫ সেকেন্ডের স্পনসর বিজ্ঞাপন দেখে প্রতিদিন জিতে নিন ক্যাশ বোনাস!
+      ১৫ সেকেন্ড লাইভ বিজ্ঞাপন দেখে প্রতিদিন জিতে নিন ক্যাশ বোনাস!
     </div>
     <button class="auth-btn" id="startSpinActionBtn" onclick="triggerSpinWithRewardedAd()"><i class="fa-solid fa-play"></i> স্পিন ঘুরান (১৫ সে. অ্যাড)</button>
   </div>
@@ -786,7 +1294,7 @@ body{
     </h3>
     <p id="profileEmail" style="font-size:12px; color:var(--text-muted);">user@gmail.com</p>
     <div style="margin:10px 0; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
-      <span class="status-pill st-approved" id="trustedSellerBadge"><i class="fa-solid fa-user-shield"></i> মেম্বার</span>
+      <span class="status-pill st-pending" id="profileVerifyBadge" onclick="openVerifyModal()"><i class="fa-solid fa-shield-halved"></i> আনভেরিফাইড (ভেরিফাই করুন)</span>
       <span class="status-pill st-pending" id="profileUserId">ID: ABP100</span>
       <span class="geo-info-tag" id="profileGeoBadge"><i class="fa-solid fa-location-dot"></i> শনাক্ত হচ্ছে...</span>
     </div>
@@ -794,8 +1302,9 @@ body{
   <div class="glass-panel">
     <div style="font-size:13px; color:var(--text-muted); display:flex; flex-direction:column; gap:10px;">
       <div><b>রেফার কোড:</b> <span id="profileRefCode" style="color:var(--vip-gold); font-weight:bold;">ABP1000</span></div>
-      <div><b>উত্তোলনযোগ্য ব্যালেন্স:</b> <span style="color:#10b981; font-weight:bold;">৳ <span id="profileTotalBal">0.00</span></span></div>
-      <div><b>মোট সফল উত্তোলন:</b> <span style="color:var(--vip-gold); font-weight:bold;">৳ <span id="profileLifetimeWithdrawn">0.00</span></span></div>
+      <div><b>উত্তোলনযোগ্য ব্যালেন্স:</b> <span style="color:#10b981; font-weight:bold;" id="profileTotalBal">৳ 0.00</span></div>
+      <div><b>মোট রেফার বোনাস:</b> <span style="color:#ec4899; font-weight:bold;" id="profileTotalRefEarn">৳ 0.00</span></div>
+      <div><b>মোট সফল উত্তোলন:</b> <span style="color:var(--vip-gold); font-weight:bold;" id="profileLifetimeWithdrawn">৳ 0.00</span></div>
     </div>
   </div>
 </div>
@@ -818,17 +1327,36 @@ body{
 </div>
 
 <div class="modal-popup-overlay" id="reportModal">
-  <div class="modal-popup-card">
-    <div class="card-title"><span><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> রিপোর্ট সাবমিট</span><span onclick="closeReportModal()" style="cursor:pointer; font-size:18px;">&times;</span></div>
-    <input type="text" id="reportTargetUserInput" class="input-field" placeholder="অভিযুক্ত ইউজার বা আইডি">
-    <textarea id="reportReasonInput" class="input-field" style="height:80px; padding:10px; resize:none;" placeholder="অভিযোগের বিস্তারিত কারণ লিখুন..."></textarea>
-    <button class="auth-btn" style="background:#ef4444; color:#fff;" onclick="submitUserReport()"><i class="fa-solid fa-paper-plane"></i> রিপোর্ট জমা দিন</button>
+  <div class="modal-popup-card" style="text-align:left;">
+    <div class="card-title">
+      <span><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> রিপোর্ট ও অভিযোগ টিকিট</span>
+      <span onclick="closeReportModal()" style="cursor:pointer; font-size:18px;">&times;</span>
+    </div>
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">অভিযুক্ত ইউজার বা অ্যাকাউন্ট আইডি:</label>
+    <input type="text" id="reportTargetUserInput" class="input-field" placeholder="ABP-XXXXXX বা মেম্বার নাম">
+    <label style="font-size:11px; color:var(--vip-gold); font-weight:bold; display:block; margin-bottom:4px;">অভিযোগের বিস্তারিত বিবরণ:</label>
+    <textarea id="reportReasonInput" class="input-field" style="height:80px; padding:10px; resize:none;" placeholder="ঘটনার কারণ বা সমস্যা স্পষ্ট করে লিখুন..."></textarea>
+    <button class="auth-btn" style="background:#ef4444; color:#fff;" onclick="submitUserReport()">
+      <i class="fa-solid fa-paper-plane"></i> রিপোর্ট জমা দিন
+    </button>
   </div>
 </div>
 
+<!-- 🌟 অ্যাকাউন্ট সেল দিন / কাজের স্ক্রিন (ইন-অ্যাপ ভিডিও বাটনসহ) 🌟 -->
 <div class="screen" id="submitTab">
   <div class="glass-panel">
     <div class="card-title"><span><i class="fa-solid fa-cloud-arrow-up"></i> অ্যাকাউন্ট সেল দিন</span><button class="top-btn" onclick="switchMainTab('home')"><i class="fa-solid fa-arrow-left"></i></button></div>
+    
+    <!-- কাজের সময় ইন-অ্যাপ ভিডিও ও নিয়ম বাটন -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
+      <button onclick="openInAppVideoModal('work')" style="height:38px; border-radius:12px; border:1.5px solid #ef4444; background:rgba(239,68,68,0.14); color:#fff; font-size:11px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <i class="fa-solid fa-circle-play" style="color:#ef4444; font-size:15px;"></i> কাজের ভিডিও দেখুন
+      </button>
+      <button onclick="openRateRulesHubModal()" style="height:38px; border-radius:12px; border:1.5px solid var(--vip-gold); background:var(--nawab-gold-soft); color:var(--vip-gold); font-size:11px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <i class="fa-solid fa-scale-balanced"></i> রেট ও নিয়মাবলী
+      </button>
+    </div>
+
     <div id="dynamicCategoryContainer" style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;"></div>
   </div>
 </div>
@@ -870,7 +1398,13 @@ body{
   <div class="modal-popup-card">
     <div class="card-title"><span><i class="fa-solid fa-users" style="color:#10b981;"></i> রেফার ও ইনকাম</span><span onclick="closeReferModal()" style="cursor:pointer; font-size:18px;">&times;</span></div>
     <div style="background:rgba(255,255,255,0.06); padding:12px; border-radius:14px; margin-bottom:14px; font-size:22px; font-weight:900; color:var(--vip-gold);" id="displayMyRefCode">ABP1000</div>
-    <button class="auth-btn" onclick="copyReferralLink()"><i class="fa-solid fa-copy"></i> কোড কপি করুন</button>
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+      বন্ধুরা সাইন-আপ করলে এবং টাকা উইথড্র করলে সাথে সাথে রেফার কমিশন পাবেন!
+    </p>
+    <div style="display:flex; gap:8px;">
+      <button class="auth-btn" style="flex:1;" onclick="copyReferralLink()"><i class="fa-solid fa-copy"></i> কোড কপি</button>
+      <button class="auth-btn" style="flex:1; background:#60a5fa; color:#000;" onclick="closeReferModal(); openReferralSearchModal();"><i class="fa-solid fa-users-viewfinder"></i> আমার টিম</button>
+    </div>
   </div>
 </div>
 
@@ -896,11 +1430,12 @@ body{
   </div>
 </div>
 
-<!-- বটম বার -->
+<!-- বটম বার (ইন-অ্যাপ ভিডিও বাটনসহ) -->
 <div class="bottom-nav">
   <div class="nav-item active" id="navHome" onclick="switchMainTab('home')"><i class="fa-solid fa-house"></i><span>হোম</span></div>
-  <div class="nav-item" id="navTgGroup" onclick="switchMainTab('telegramGroupTab')"><i class="fa-solid fa-comments" style="color:var(--vip-gold); font-size:16px;"></i><span>কমিউনিটি</span></div>
+  <div class="nav-item" id="navTgGroup" onclick="switchMainTab('telegramGroupTab')"><i class="fa-solid fa-comments" style="color:var(--vip-gold);"></i><span>কমিউনিটি</span></div>
   <div class="nav-item" id="navSubmit" onclick="switchMainTab('submitTab')"><i class="fa-solid fa-cloud-arrow-up"></i><span>সেল দিন</span></div>
+  <div class="nav-item" id="navVideoGuide" onclick="openInAppVideoModal('general')"><i class="fa-solid fa-circle-play" style="color:#ef4444;"></i><span>ভিডিও</span></div>
   <div class="nav-item" id="nav2fa" onclick="switchMainTab('twofaTab')"><i class="fa-solid fa-shield-halved" style="color:var(--vip-gold);"></i><span>2FA</span></div>
   <div class="nav-item" id="navWithdraw" onclick="switchMainTab('withdrawScreen')"><i class="fa-solid fa-wallet" style="color:#10b981;"></i><span>উইথড্র</span></div>
   <div class="nav-item" id="navProfile" onclick="switchMainTab('profileTab')"><i class="fa-solid fa-user-shield"></i><span>প্রোফাইল</span></div>
@@ -908,10 +1443,21 @@ body{
 
 <script>
 // =========================================================================
-// 🎯 ১. কনফিগারেশন, অডিও ও ফায়ারবেস ইঞ্জিন
+// 🎯 ১. কনফিগারেশন, অডিও, কারেন্সি ও ফায়ারবেস ইঞ্জিন
 // =========================================================================
-const REFERRAL_BONUS_AMOUNT = 20; 
+let currentReferralSignupBonus = 20; 
+let currentReferralWithdrawCommission = 5; 
 const WITHDRAW_FEE_AMOUNT = 10; 
+let USD_EXCHANGE_RATE = 120;
+let currentDisplayCurrency = localStorage.getItem('abp_currency') || 'BDT';
+
+const DEFAULT_DIRECT_AD_1 = "https://asiafilm.org/4/4edb20bfe4bf664a1eb01bebda3592d6";
+const DEFAULT_DIRECT_AD_2 = "https://auctionr.org/4/00aaf0b8553ecb24a5cf58a118505042";
+
+let liveDirectAdLink1 = DEFAULT_DIRECT_AD_1;
+let liveDirectAdLink2 = DEFAULT_DIRECT_AD_2;
+
+const ADMIN_EMAILS = ["admin@accountbazar.com", "official@accountbazarpro.com"];
 
 const SoundFX = {
   ctx: null,
@@ -973,7 +1519,6 @@ const auth = firebase.auth();
 const databaseRef = firebase.database();
 const messaging = firebase.messaging.isSupported() ? firebase.messaging() : null;
 
-// 🌟 শক্তিশালী ও মাল্টিপল Google STUN সার্ভার কনফিগারেশন 🌟
 const ICE_CONFIG = {
   iceServers: [
     { urls: "stun:stun.l.google.com:19302" },
@@ -992,6 +1537,7 @@ let isUserVerifiedSeller = false;
 
 let detectedCountry = "Bangladesh";
 let detectedRegionState = "Dhaka";
+let userLiveIp = "0.0.0.0";
 let activeChatTargetUid = 'global';
 let activeChatTargetName = 'Public';
 
@@ -1003,37 +1549,830 @@ let currentTheme = localStorage.getItem('abp_theme') || 'dark';
 let currentLanguage = localStorage.getItem('abp_lang') || 'bn';
 
 // =========================================================================
-// 🌟 ২. ADSTERRA লাইভ অ্যাড রেন্ডারার ইঞ্জিন 🌟
+// 💱 BDT / USD কারেন্সি ফরম্যাটিং ও টগল সিস্টেম
 // =========================================================================
-const AdsterraEngine = {
-  renderAd(containerId, adCodeOrHtml) {
-    const el = document.getElementById(containerId);
-    if (!el) return;
-    el.innerHTML = '';
-    
-    // আইফ্রেম স্যান্ডবক্স তৈরি করে বিজ্ঞাপন নিরাপদ ও সরাসরি প্রদর্শন
-    const iframe = document.createElement('iframe');
-    iframe.style.width = "100%";
-    iframe.style.height = "100%";
-    iframe.style.border = "none";
-    iframe.sandbox = "allow-scripts allow-same-origin allow-popups";
-    
-    const defaultAd = `
-      <body style="margin:0; padding:0; display:flex; align-items:center; justify-content:center; background:#110b1a; color:#fde047; font-family:sans-serif; text-align:center;">
-        <div style="font-size:12px; font-weight:bold;">
-          <span style="background:#ef4444; color:#fff; padding:2px 6px; border-radius:4px; font-size:10px;">Ad</span>
-          <br>🔥 Adsterra High-CPM Live Ad Slot
-        </div>
-      </body>
-    `;
-    
-    iframe.srcdoc = adCodeOrHtml || defaultAd;
-    el.appendChild(iframe);
+function formatDisplayMoney(bdtAmount) {
+  const num = parseFloat(bdtAmount || 0);
+  if (currentDisplayCurrency === 'USD') {
+    return `$ ${(num / USD_EXCHANGE_RATE).toFixed(2)}`;
   }
-};
+  return `৳ ${num.toFixed(2)}`;
+}
+
+function setDisplayCurrency(curr) {
+  SoundFX.playClick();
+  currentDisplayCurrency = curr;
+  localStorage.setItem('abp_currency', curr);
+  document.getElementById('currBtnBdt').classList.toggle('active', curr === 'BDT');
+  document.getElementById('currBtnUsd').classList.toggle('active', curr === 'USD');
+  refreshAllMoneyDisplays();
+}
+
+function refreshAllMoneyDisplays() {
+  if (!currentUserData) return;
+  const bal = parseFloat(currentUserData.withdrawableBalance || currentUserData.availableBalance || 0);
+  const refEarn = parseFloat(currentUserData.totalReferralEarned || 0);
+  const lifetimeEarned = bal + userTotalWithdrawnLifetime;
+
+  document.getElementById('valWithdrawableBal').innerText = formatDisplayMoney(bal);
+  document.getElementById('wdScreenCurrentBal').innerText = formatDisplayMoney(bal);
+  document.getElementById('profileTotalBal').innerText = formatDisplayMoney(bal);
+  document.getElementById('valTotalRefBonus').innerText = formatDisplayMoney(refEarn);
+  document.getElementById('profileTotalRefEarn').innerText = formatDisplayMoney(refEarn);
+  document.getElementById('valTotalWithdrawn').innerText = formatDisplayMoney(userTotalWithdrawnLifetime);
+  document.getElementById('profileLifetimeWithdrawn').innerText = formatDisplayMoney(userTotalWithdrawnLifetime);
+  document.getElementById('valLifetimeTotalEarned').innerText = formatDisplayMoney(lifetimeEarned);
+
+  const secNote = document.getElementById('valSecondaryCurrencyNote');
+  if (secNote) {
+    if (currentDisplayCurrency === 'BDT') {
+      secNote.innerText = `≈ $ ${(bal / USD_EXCHANGE_RATE).toFixed(2)} USD (1$ = ৳${USD_EXCHANGE_RATE})`;
+    } else {
+      secNote.innerText = `≈ ৳ ${bal.toFixed(2)} BDT (1$ = ৳${USD_EXCHANGE_RATE})`;
+    }
+  }
+}
 
 // =========================================================================
-// 🌟 ৩. ফ্লোটিং অ্যাসিস্ট্যান্ট ও ড্র্যাগ লজিক 🌟
+// 🌟 ২. স্বয়ংক্রিয় ও রেসপন্সিভ টপ বিজ্ঞাপন লোডার ইঞ্জিন 🌟
+// =========================================================================
+let topAdShrinkInterval = null;
+
+function initDirectLiveAds() {
+  const topFrame = document.getElementById('topDirectAdIframe');
+  const miniCoverFrame = document.getElementById('miniCoverAdIframe');
+
+  if (topFrame) topFrame.src = liveDirectAdLink1;
+  if (miniCoverFrame) miniCoverFrame.src = liveDirectAdLink2;
+
+  startTopAdAutoShrinkCountdown();
+}
+
+function startTopAdAutoShrinkCountdown() {
+  let sec = 10;
+  const timerEl = document.getElementById('topAdShrinkTimer');
+  if (timerEl) timerEl.innerText = sec + 's';
+  if (topAdShrinkInterval) clearInterval(topAdShrinkInterval);
+  topAdShrinkInterval = setInterval(() => {
+    sec--;
+    if (timerEl) timerEl.innerText = sec + 's';
+    if (sec <= 0) {
+      clearInterval(topAdShrinkInterval);
+      shrinkTopAdBanner();
+    }
+  }, 1000);
+}
+
+function shrinkTopAdBanner() {
+  const cont = document.getElementById('topFixedAdContainer');
+  if (cont) cont.classList.add('shrunk');
+  document.documentElement.style.setProperty('--ad-top-height', '30px');
+}
+
+function expandTopAdBanner() {
+  SoundFX.playClick();
+  const cont = document.getElementById('topFixedAdContainer');
+  if (cont) cont.classList.remove('shrunk');
+  document.documentElement.style.setProperty('--ad-top-height', '92px');
+}
+
+function closeMiniCoverAd() {
+  document.getElementById('miniCoverAdContainer').style.display = 'none';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve(null);
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
+}
+
+// =========================================================================
+// 🌟 ২.১ নতুন: অ্যাকাউন্ট রেট, নিয়ম ও আপডেট হাব (অ্যাডমিন নিয়ন্ত্রিত) 🌟
+// =========================================================================
+const DEFAULT_RATE_RULES = [
+  {
+    id: 'def1',
+    name: 'Facebook Old ID (2FA সহ)',
+    rateBdt: 130,
+    calcNote: '১টি = ৳১৩০ | ১০টি = ৳১,৩০০',
+    rules: 'অ্যাকাউন্টে কমপক্ষে ৬ মাস বয়স ও ২FA চালু থাকতে হবে। রিকভারি মেইল অ্যাড করা যাবে না।',
+    formUrl: ''
+  },
+  {
+    id: 'def2',
+    name: 'Fresh Gmail Account (USA/BD)',
+    rateBdt: 25,
+    calcNote: '১টি = ৳২৫ | ২০টি = ৳৫০০',
+    rules: 'কোনো ফোন নম্বর ভেরিফিকেশন বা রিকভারি লক থাকা যাবে না। পাসওয়ার্ড ও মেইল সঠিক ফরমেটে দিন।',
+    formUrl: ''
+  }
+];
+let cachedRateRulesList = [...DEFAULT_RATE_RULES];
+
+function listenRateRulesHub() {
+  databaseRef.ref('rateRulesHub').on('value', snap => {
+    const val = snap.val();
+    if (val && typeof val === 'object') {
+      cachedRateRulesList = Object.keys(val).map(k => ({ id: k, ...val[k] }));
+    } else {
+      cachedRateRulesList = [...DEFAULT_RATE_RULES];
+    }
+    renderRateRulesHubList();
+    renderAdminExistingRatesList();
+  });
+
+  databaseRef.ref('workScheduleConfig').on('value', snap => {
+    const cfg = snap.val() || {};
+    if (cfg.scheduleText) {
+      document.getElementById('hubLiveUpdateScheduleText').innerText = cfg.scheduleText;
+      document.getElementById('homeScheduleSummaryText').innerText = cfg.scheduleText;
+      const inp = document.getElementById('admScheduleInput');
+      if (inp) inp.value = cfg.scheduleText;
+    }
+    if (cfg.dosText) {
+      document.getElementById('homeDosText').innerText = cfg.dosText;
+      const inp = document.getElementById('admHomeDosInput');
+      if (inp) inp.value = cfg.dosText;
+    }
+    if (cfg.dontsText) {
+      document.getElementById('homeDontsText').innerText = cfg.dontsText;
+      const inp = document.getElementById('admHomeDontsInput');
+      if (inp) inp.value = cfg.dontsText;
+    }
+    if (cfg.youtubeUrl) {
+      const embed = convertToYoutubeEmbed(cfg.youtubeUrl);
+      document.getElementById('homeBottomYoutubeIframe').src = embed;
+      const inp = document.getElementById('admHomeYoutubeUrl');
+      if (inp) inp.value = cfg.youtubeUrl;
+    }
+  });
+}
+
+function openRateRulesHubModal() {
+  SoundFX.playClick();
+  renderRateRulesHubList();
+  document.getElementById('rateRulesHubModal').style.display = 'flex';
+}
+function closeRateRulesHubModal() {
+  document.getElementById('rateRulesHubModal').style.display = 'none';
+}
+
+function renderRateRulesHubList() {
+  const cont = document.getElementById('rateRulesHubListContainer');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  cachedRateRulesList.forEach(item => {
+    const bdt = parseFloat(item.rateBdt || 0);
+    const usd = (bdt / USD_EXCHANGE_RATE).toFixed(2);
+    cont.innerHTML += `
+      <div class="rate-rule-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <b style="font-size:13px; color:var(--vip-gold);"><i class="fa-solid fa-gem"></i> ${escapeHTML(item.name)}</b>
+          <span class="status-pill st-approved">৳${bdt} / $${usd}</span>
+        </div>
+        <div style="font-size:11px; color:#10b981; font-weight:800; margin-bottom:5px;">
+          <i class="fa-solid fa-calculator"></i> পেমেন্ট হিসাব: ${escapeHTML(item.calcNote || ('১টি = ৳' + bdt))}
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); line-height:1.45; background:rgba(0,0,0,0.22); padding:7px 9px; border-radius:10px; margin-bottom:8px;">
+          <b style="color:var(--text-main);">শর্ত ও নিয়ম:</b> ${escapeHTML(item.rules || 'সঠিক তথ্য দিয়ে সাবমিট করুন।')}
+        </div>
+        <button class="auth-btn" style="height:34px; font-size:11px;" onclick="${item.formUrl ? `window.open('${escapeHTML(item.formUrl)}','_blank')` : `closeRateRulesHubModal(); switchMainTab('submitTab');`}">
+          <i class="fa-solid fa-paper-plane"></i> এই অ্যাকাউন্ট সেল দিন
+        </button>
+      </div>`;
+  });
+}
+
+// =========================================================================
+// 🌟 ২.২ নতুন: নোটিফিকেশন ও অ্যালার্ট সেন্টার 🌟
+// =========================================================================
+let combinedNotifications = [];
+let currentNotifFilter = 'all';
+
+function openNotificationCenter() {
+  SoundFX.playClick();
+  document.getElementById('notificationCenterModal').style.display = 'flex';
+  renderNotificationList();
+  // মার্ক অ্যাজ রিড
+  localStorage.setItem('abp_notif_seen_count', combinedNotifications.length.toString());
+  updateNotifBadges(0);
+}
+function closeNotificationCenter() {
+  document.getElementById('notificationCenterModal').style.display = 'none';
+}
+
+function filterNotifications(type, btn) {
+  SoundFX.playClick();
+  currentNotifFilter = type;
+  document.querySelectorAll('#notificationCenterModal .filter-pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderNotificationList();
+}
+
+let globalNotifsCache = [];
+let userNotifsCache = [];
+let autoStatusNotifsCache = [];
+
+function listenAllNotifications(uid) {
+  databaseRef.ref('notifications/global').limitToLast(25).on('value', snap => {
+    const val = snap.val() || {};
+    globalNotifsCache = Object.values(val);
+    rebuildCombinedNotifications();
+  });
+
+  databaseRef.ref(`notifications/users/${uid}`).limitToLast(25).on('value', snap => {
+    const val = snap.val() || {};
+    userNotifsCache = Object.values(val);
+    rebuildCombinedNotifications();
+  });
+}
+
+function rebuildCombinedNotifications() {
+  combinedNotifications = [...globalNotifsCache, ...userNotifsCache, ...autoStatusNotifsCache];
+  combinedNotifications.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+  const seen = parseInt(localStorage.getItem('abp_notif_seen_count') || '0', 10);
+  const unread = Math.max(0, combinedNotifications.length - seen);
+  updateNotifBadges(unread);
+
+  if (document.getElementById('notificationCenterModal').style.display === 'flex') {
+    renderNotificationList();
+  }
+}
+
+function updateNotifBadges(count) {
+  ['topNotifBadge', 'homeNotifBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (count > 0) {
+      el.style.display = 'flex';
+      el.innerText = count > 9 ? '9+' : count;
+    } else {
+      el.style.display = 'none';
+    }
+  });
+}
+
+function renderNotificationList() {
+  const cont = document.getElementById('notificationCenterList');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  const filtered = combinedNotifications.filter(n => {
+    if (currentNotifFilter === 'all') return true;
+    return n.type === currentNotifFilter;
+  });
+
+  if (!filtered.length) {
+    cont.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:25px;">এই ক্যাটাগরিতে কোনো নোটিফিকেশন নেই।</div>';
+    return;
+  }
+
+  filtered.forEach(n => {
+    const typeClass = n.type === 'issue' ? 'notif-issue' : (n.type === 'success' ? 'notif-success' : 'notif-pending');
+    const icon = n.type === 'issue' ? '🔴' : (n.type === 'success' ? '🟢' : '🟡');
+    const timeText = n.timestamp ? getRelativeOrDateTime(n.timestamp) : 'এইমাত্র';
+
+    cont.innerHTML += `
+      <div class="notif-item-card ${typeClass}">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:12px; color:var(--text-main);">${icon} ${escapeHTML(n.title || 'আপডেট')}</b>
+          <span style="font-size:9px; color:var(--text-muted);">${timeText}</span>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:4px; line-height:1.4;">${escapeHTML(n.body || '')}</div>
+      </div>`;
+  });
+}
+
+// =========================================================================
+// 🌟 ২.৩ নতুন: ইন-অ্যাপ ভিডিও প্লেয়ার সিস্টেম (YouTube + Direct Video) 🌟
+// =========================================================================
+const DEFAULT_IN_APP_VIDEOS = [
+  {
+    id: 'vid1',
+    title: 'কীভাবে সঠিক নিয়মে অ্যাকাউন্ট সেল দেবেন (Work Guide)',
+    category: 'work',
+    type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+  },
+  {
+    id: 'vid2',
+    title: 'কীভাবে KYC ও আইপি ভেরিফিকেশন সম্পন্ন করবেন',
+    category: 'verify',
+    type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+  }
+];
+let cachedInAppVideos = [...DEFAULT_IN_APP_VIDEOS];
+
+function listenInAppVideos() {
+  databaseRef.ref('inAppVideos').on('value', snap => {
+    const val = snap.val();
+    if (val && typeof val === 'object') {
+      cachedInAppVideos = Object.keys(val).map(k => ({ id: k, ...val[k] }));
+    } else {
+      cachedInAppVideos = [...DEFAULT_IN_APP_VIDEOS];
+    }
+    renderAdminInAppVideoList();
+  });
+}
+
+function convertToYoutubeEmbed(url) {
+  if (!url) return '';
+  let videoId = '';
+  if (url.includes('youtube.com/watch?v=')) videoId = url.split('v=')[1]?.split('&')[0];
+  else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
+  else if (url.includes('youtube.com/shorts/')) videoId = url.split('shorts/')[1]?.split('?')[0];
+  else if (url.includes('youtube.com/embed/')) return url;
+  return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0` : url;
+}
+
+function openInAppVideoModal(category = 'general') {
+  SoundFX.playClick();
+  const modal = document.getElementById('inAppVideoModal');
+  modal.style.display = 'flex';
+
+  const matching = cachedInAppVideos.filter(v => v.category === category);
+  const firstVideo = matching[0] || cachedInAppVideos[0];
+
+  if (firstVideo) {
+    playInAppVideoItem(firstVideo);
+  }
+  renderInAppVideoPlaylist(category);
+}
+
+function closeInAppVideoModal() {
+  document.getElementById('inAppVideoModal').style.display = 'none';
+  document.getElementById('inAppVideoPlayerContainer').innerHTML = '';
+}
+
+function playInAppVideoItem(vid) {
+  const playerCont = document.getElementById('inAppVideoPlayerContainer');
+  document.getElementById('inAppVideoCurrentTitle').innerText = vid.title || 'ভিডিও গাইড';
+
+  if (vid.type === 'direct' || /\.(mp4|webm|ogg)(\?|$)/i.test(vid.url || '')) {
+    playerCont.innerHTML = `<video controls autoplay playsinline style="width:100%; height:100%; background:#000;"><source src="${escapeHTML(vid.url)}" type="video/mp4">আপনার ব্রাউজার ভিডিও সাপোর্ট করছে না।</video>`;
+  } else {
+    const embedUrl = convertToYoutubeEmbed(vid.url);
+    playerCont.innerHTML = `<iframe src="${escapeHTML(embedUrl)}" style="width:100%; height:100%; border:none;" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  }
+}
+
+function renderInAppVideoPlaylist(priorityCat) {
+  const listEl = document.getElementById('inAppVideoPlaylist');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  const sorted = [...cachedInAppVideos].sort((a, b) => (a.category === priorityCat ? -1 : 1));
+  sorted.forEach(v => {
+    const catBadge = v.category === 'verify' ? 'ভেরিফাই' : (v.category === 'work' ? 'কাজ' : 'গাইড');
+    const div = document.createElement('div');
+    div.style.cssText = 'background:rgba(255,255,255,0.05); border:1px solid var(--glass-border); border-radius:12px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;';
+    div.innerHTML = `
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <i class="fa-solid fa-circle-play" style="color:#ef4444; font-size:16px;"></i>
+        <span style="font-size:11px; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(v.title)}</span>
+      </div>
+      <span class="status-pill st-pending" style="font-size:9px;">${catBadge}</span>
+    `;
+    div.onclick = () => { SoundFX.playClick(); playInAppVideoItem(v); };
+    listEl.appendChild(div);
+  });
+}
+
+// =========================================================================
+// 🌟 ৩. একাউন্ট ভেরিফিকেশন (KYC, NID/সনদ, WhatsApp SMS ও আইপি একটিভ) 🌟
+// =========================================================================
+function openVerifyModal() {
+  SoundFX.playClick();
+  document.getElementById('verifyAccountModal').style.display = 'flex';
+  if (currentUserData) {
+    document.getElementById('verifyLockedEmailInput').value = currentUserData.email || auth.currentUser.email || '';
+    document.getElementById('verifyRealNameInput').value = currentUserData.displayName || '';
+    
+    const badgeStatus = document.getElementById('currentVerifyBadgeStatus');
+    const otpSec = document.getElementById('otpInputSection');
+
+    if (currentUserData.isVerified) {
+      badgeStatus.innerHTML = '<span class="status-pill st-approved">✅ আপনার একাউন্ট ও আইপি একটিভ!</span>';
+      otpSec.style.display = 'none';
+      document.getElementById('btnSubmitKYC').style.display = 'none';
+    } else if (currentUserData.verificationPending) {
+      badgeStatus.innerHTML = '<span class="status-pill st-pending">⏳ পেন্ডিং (অ্যাডমিন হোয়াটসঅ্যাপ এসএমএস ও কোড পাঠাবেন)</span>';
+      otpSec.style.display = 'block';
+    } else {
+      badgeStatus.innerHTML = '<span class="status-pill st-rejected">❌ একাউন্ট আনভেরিফাইড</span>';
+      otpSec.style.display = 'none';
+      document.getElementById('btnSubmitKYC').style.display = 'flex';
+    }
+  }
+}
+
+function closeVerifyModal() {
+  document.getElementById('verifyAccountModal').style.display = 'none';
+}
+
+async function submitVerificationForm() {
+  SoundFX.playClick();
+  const name = document.getElementById('verifyRealNameInput').value.trim();
+  const phone = document.getElementById('verifyPhoneWhatsappInput').value.trim();
+  const nid = document.getElementById('verifyNidInput').value.trim();
+  const dob = document.getElementById('verifyDobInput').value;
+  const lockedEmail = document.getElementById('verifyLockedEmailInput').value;
+
+  const frontFile = document.getElementById('verifyNidFrontInput').files[0];
+  const backFile = document.getElementById('verifyNidBackInput').files[0];
+
+  if (!name || !phone) {
+    showToast('দয়া করে আপনার নাম ও WhatsApp নম্বর দিন', 'error');
+    return;
+  }
+
+  if (!nid && !dob) {
+    showToast('NID না থাকলে জন্মতারিখ প্রদান করা বাধ্যতামূলক!', 'error');
+    return;
+  }
+
+  showToast('ডকুমেন্ট প্রসেস হচ্ছে, দয়া করে অপেক্ষা করুন...', 'success');
+
+  try {
+    const frontBase64 = frontFile ? await fileToBase64(frontFile) : null;
+    const backBase64 = backFile ? await fileToBase64(backFile) : null;
+    const uid = auth.currentUser.uid;
+
+    const payload = {
+      uid: uid,
+      name: name,
+      phoneWhatsapp: phone,
+      nidNumber: nid || 'N/A (DOB ব্যবহৃত)',
+      dateOfBirth: dob || 'N/A',
+      email: lockedEmail,
+      frontImage: frontBase64 || '',
+      backImage: backBase64 || '',
+      ipAddress: userLiveIp,
+      ipStatus: 'Pending Activation',
+      status: 'Pending',
+      whatsappOtpSent: false,
+      timestamp: Date.now(),
+      reportTimeFormatted: new Date().toLocaleString('bn-BD')
+    };
+
+    await databaseRef.ref(`verificationRequests/${uid}`).set(payload);
+    await databaseRef.ref(`users/${uid}`).update({
+      verificationPending: true,
+      whatsappNumber: phone,
+      clientIp: userLiveIp
+    });
+
+    SoundFX.playWin();
+    showToast('✅ ভেরিফিকেশন জমা হয়েছে! অ্যাডমিন থেকে আপনার হোয়াটসঅ্যাপে কোড ও SMS যাবে।', 'success');
+    openVerifyModal();
+  } catch (err) {
+    showToast('আপলোডে সমস্যা হয়েছে: ' + err.message, 'error');
+  }
+}
+
+async function submitOtpVerification() {
+  SoundFX.playClick();
+  const enteredOtp = document.getElementById('verifyOtpCodeInput').value.trim();
+  if (!enteredOtp) {
+    showToast('হোয়াটসঅ্যাপে পাঠানো সিকিউরিটি কোডটি লিখুন', 'error');
+    return;
+  }
+  const uid = auth.currentUser.uid;
+  const snap = await databaseRef.ref(`verificationRequests/${uid}/adminOtp`).once('value');
+  const serverOtp = snap.val();
+
+  if (serverOtp && String(serverOtp).trim() === enteredOtp) {
+    await databaseRef.ref(`users/${uid}`).update({ isVerified: true, verificationPending: false, ipStatus: 'Active' });
+    await databaseRef.ref(`verificationRequests/${uid}`).update({ status: 'Approved', ipStatus: 'Active' });
+    SoundFX.playWin();
+    showToast('🎉 অভিনন্দন! একাউন্ট এবং আইপি সফলভাবে একটিভ হয়েছে!', 'success');
+    closeVerifyModal();
+  } else {
+    showToast('❌ ভুল কোড! সঠিক কোডটি দিন বা অ্যাডমিনের সাথে যোগাযোগ করুন।', 'error');
+  }
+}
+
+function updateVerificationUI(isVerified, ipStatus) {
+  const homeTxt = document.getElementById('homeUserVerifyText');
+  const homeBtn = document.getElementById('homeVerifyActionBtn');
+  const profBadge = document.getElementById('profileVerifyBadge');
+  const profCheck = document.getElementById('profileVerificationCheck');
+  const userVerBadge = document.getElementById('userVerificationBadge');
+  const ipText = document.getElementById('homeIpStatusText');
+
+  if (isVerified) {
+    if (homeTxt) homeTxt.innerText = "একাউন্ট ভেরিফিকেশন: সম্পন্ন ✅";
+    if (ipText) {
+      ipText.innerText = "একটিভ ও সুরক্ষিত ✅";
+      ipText.style.color = "#10b981";
+    }
+    if (homeBtn) {
+      homeBtn.className = "status-pill st-approved";
+      homeBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> ভেরিফাইড';
+    }
+    if (profBadge) {
+      profBadge.className = "status-pill st-approved";
+      profBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> ✅ Verified Seller';
+    }
+    if (profCheck) profCheck.style.display = 'inline-block';
+    if (userVerBadge) {
+      userVerBadge.className = "status-pill st-approved";
+      userVerBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> ✅ Verified VIP';
+    }
+  } else {
+    if (homeTxt) homeTxt.innerText = "একাউন্ট ভেরিফিকেশন: বাকি আছে ⏳";
+    if (ipText) {
+      ipText.innerText = "ইনঅ্যাক্টিভ (ভেরিফাই করুন)";
+      ipText.style.color = "#ef4444";
+    }
+    if (homeBtn) {
+      homeBtn.className = "status-pill st-pending";
+      homeBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> ভেরিফাই';
+    }
+  }
+}
+
+// =========================================================================
+// 🌟 ৪. অ্যাডমিন ফুল-কন্ট্রোল প্যানেল 🌟
+// =========================================================================
+function openAdminControlModal() {
+  SoundFX.playClick();
+  document.getElementById('adminControlPanelModal').style.display = 'flex';
+  switchAdminSubTab('kyc');
+}
+
+function closeAdminControlModal() {
+  document.getElementById('adminControlPanelModal').style.display = 'none';
+}
+
+function switchAdminSubTab(tab) {
+  SoundFX.playClick();
+  const sections = {
+    kyc: { el: 'adminKycListContainer', btn: 'admTabKycBtn', load: loadAdminKycRequests },
+    reports: { el: 'adminReportsListContainer', btn: 'admTabReportsBtn', load: loadAdminReports },
+    rates: { el: 'adminRatesControlContainer', btn: 'admTabRatesBtn', load: renderAdminExistingRatesList },
+    notifs: { el: 'adminNotifSenderContainer', btn: 'admTabNotifBtn', load: null },
+    videos: { el: 'adminVideoControlContainer', btn: 'admTabVideoBtn', load: renderAdminInAppVideoList }
+  };
+
+  Object.keys(sections).forEach(k => {
+    const s = sections[k];
+    document.getElementById(s.el).style.display = (k === tab) ? 'flex' : 'none';
+    document.getElementById(s.btn).classList.toggle('active', k === tab);
+  });
+
+  if (sections[tab]?.load) sections[tab].load();
+}
+
+function adminSaveWorkSchedule() {
+  const txt = document.getElementById('admScheduleInput').value.trim();
+  if (!txt) return showToast('সময়সূচি টেক্সট লিখুন', 'error');
+  databaseRef.ref('workScheduleConfig').update({ scheduleText: txt }).then(() => {
+    showToast('✅ সময়সূচি ও আপডেট সেভ হয়েছে!', 'success');
+  });
+}
+
+function adminAddRateRule() {
+  const name = document.getElementById('admRateCatName').value.trim();
+  const rateBdt = parseFloat(document.getElementById('admRateBdt').value);
+  const calcNote = document.getElementById('admRateCalcNote').value.trim();
+  const rules = document.getElementById('admRateRulesText').value.trim();
+  const formUrl = document.getElementById('admRateFormUrl').value.trim();
+
+  if (!name || isNaN(rateBdt)) return showToast('নাম ও টাকার রেট দিন', 'error');
+
+  databaseRef.ref('rateRulesHub').push({
+    name, rateBdt, calcNote: calcNote || `১টি = ৳${rateBdt}`, rules: rules || 'সঠিক তথ্য দিন', formUrl
+  }).then(() => {
+    document.getElementById('admRateCatName').value = '';
+    document.getElementById('admRateBdt').value = '';
+    document.getElementById('admRateCalcNote').value = '';
+    document.getElementById('admRateRulesText').value = '';
+    document.getElementById('admRateFormUrl').value = '';
+    showToast('✅ নতুন রেট ও নিয়ম যুক্ত হয়েছে!', 'success');
+  });
+}
+
+function renderAdminExistingRatesList() {
+  const cont = document.getElementById('admExistingRatesList');
+  if (!cont) return;
+  cont.innerHTML = '';
+  cachedRateRulesList.forEach(item => {
+    if (item.id === 'def1' || item.id === 'def2') return;
+    cont.innerHTML += `
+      <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:10px; padding:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <b style="font-size:12px; color:var(--vip-gold);">${escapeHTML(item.name)}</b>
+          <div style="font-size:10px; color:#10b981;">৳${item.rateBdt}</div>
+        </div>
+        <button onclick="databaseRef.ref('rateRulesHub/${item.id}').remove()" class="top-btn" style="color:#ef4444; border-color:#ef4444;"><i class="fa-solid fa-trash"></i></button>
+      </div>`;
+  });
+}
+
+function adminSendNotificationAlert() {
+  const type = document.getElementById('admNotifType').value;
+  const target = document.getElementById('admNotifTargetUid').value.trim() || 'global';
+  const title = document.getElementById('admNotifTitle').value.trim();
+  const body = document.getElementById('admNotifBody').value.trim();
+
+  if (!title || !body) return showToast('শিরোনাম ও বিস্তারিত বার্তা দিন', 'error');
+
+  const path = target === 'global' ? 'notifications/global' : `notifications/users/${target}`;
+  databaseRef.ref(path).push({
+    type, title, body, timestamp: Date.now()
+  }).then(() => {
+    document.getElementById('admNotifTitle').value = '';
+    document.getElementById('admNotifBody').value = '';
+    showToast('✅ অ্যালার্ট পাঠানো সম্পন্ন!', 'success');
+  });
+}
+
+function adminSaveHomeGuideConfig() {
+  const youtubeUrl = document.getElementById('admHomeYoutubeUrl').value.trim();
+  const dosText = document.getElementById('admHomeDosInput').value.trim();
+  const dontsText = document.getElementById('admHomeDontsInput').value.trim();
+
+  databaseRef.ref('workScheduleConfig').update({
+    ...(youtubeUrl && { youtubeUrl }),
+    ...(dosText && { dosText }),
+    ...(dontsText && { dontsText })
+  }).then(() => showToast('✅ হোম ভিডিও ও নিয়ম আপডেট হয়েছে!', 'success'));
+}
+
+function adminAddInAppVideo() {
+  const title = document.getElementById('admInAppVidTitle').value.trim();
+  const category = document.getElementById('admInAppVidCategory').value;
+  const type = document.getElementById('admInAppVidType').value;
+  const url = document.getElementById('admInAppVidUrl').value.trim();
+
+  if (!title || !url) return showToast('ভিডিও শিরোনাম ও লিংক দিন', 'error');
+  databaseRef.ref('inAppVideos').push({ title, category, type, url, timestamp: Date.now() }).then(() => {
+    document.getElementById('admInAppVidTitle').value = '';
+    document.getElementById('admInAppVidUrl').value = '';
+    showToast('✅ ইন-অ্যাপ ভিডিও যুক্ত হয়েছে!', 'success');
+  });
+}
+
+function renderAdminInAppVideoList() {
+  const cont = document.getElementById('admInAppVideoList');
+  if (!cont) return;
+  cont.innerHTML = '';
+  cachedInAppVideos.forEach(v => {
+    if (v.id === 'vid1' || v.id === 'vid2') return;
+    cont.innerHTML += `
+      <div style="background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:10px; padding:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <b style="font-size:11px; color:var(--vip-gold);">${escapeHTML(v.title)}</b>
+          <div style="font-size:9px; color:var(--text-muted);">${v.category} | ${v.type}</div>
+        </div>
+        <button onclick="databaseRef.ref('inAppVideos/${v.id}').remove()" class="top-btn" style="color:#ef4444; border-color:#ef4444;"><i class="fa-solid fa-trash"></i></button>
+      </div>`;
+  });
+}
+
+function loadAdminKycRequests() {
+  const container = document.getElementById('adminKycListContainer');
+  container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:15px;">ডাটা লোড হচ্ছে...</div>';
+
+  databaseRef.ref('verificationRequests').on('value', snap => {
+    container.innerHTML = '';
+    const data = snap.val() || {};
+    const uids = Object.keys(data).reverse();
+
+    if (!uids.length) {
+      container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">কোনো KYC রিকোয়েস্ট নেই</div>';
+      return;
+    }
+
+    uids.forEach(uid => {
+      const item = data[uid];
+      const isApproved = item.status === 'Approved';
+      const isPending = item.status === 'Pending';
+
+      container.innerHTML += `
+        <div style="background:rgba(255,255,255,0.03); border:1.5px solid var(--glass-border); border-radius:14px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:var(--vip-gold); font-size:13px;">${escapeHTML(item.name || 'User')}</b>
+            <span class="status-pill ${isApproved ? 'st-approved' : (item.status==='Rejected'?'st-rejected':'st-pending')}">${item.status}</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+            <div><b>ইমেইল:</b> ${escapeHTML(item.email)}</div>
+            <div><b>WhatsApp:</b> <span style="color:#10b981; font-weight:bold;">${escapeHTML(item.phoneWhatsapp)}</span></div>
+            <div><b>NID/সনদ:</b> ${escapeHTML(item.nidNumber)} | <b>DOB:</b> ${escapeHTML(item.dateOfBirth)}</div>
+            <div><b>IP:</b> ${escapeHTML(item.ipAddress || '0.0.0.0')} (স্ট্যাটাস: ${escapeHTML(item.ipStatus || 'Pending')})</div>
+            <div><b>টাইম:</b> ${escapeHTML(item.reportTimeFormatted || 'N/A')}</div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin:8px 0;">
+            ${item.frontImage ? `<a href="${item.frontImage}" target="_blank" style="font-size:10px; color:var(--vip-gold);"><i class="fa-solid fa-image"></i> সামনের ছবি</a>` : '<span style="font-size:10px; color:gray;">সামনের ছবি নেই</span>'}
+            ${item.backImage ? `<a href="${item.backImage}" target="_blank" style="font-size:10px; color:var(--vip-gold);"><i class="fa-solid fa-image"></i> পেছনের ছবি</a>` : '<span style="font-size:10px; color:gray;">পেছনের ছবি নেই</span>'}
+          </div>
+
+          ${isPending ? `
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <button onclick="adminSendWhatsappCode('${uid}', '${item.phoneWhatsapp}')" class="top-btn" style="flex:1; background:#22c55e; color:#000;">
+                <i class="fa-brands fa-whatsapp"></i> কোড পাঠান
+              </button>
+              <button onclick="adminApproveKyc('${uid}')" class="top-btn" style="flex:1; background:#10b981; color:#000;">
+                <i class="fa-solid fa-check"></i> একটিভ ও অ্যাপ্রুভ
+              </button>
+              <button onclick="adminRejectKyc('${uid}')" class="top-btn" style="flex:1; background:#ef4444; color:#fff;">
+                <i class="fa-solid fa-xmark"></i> রিজেক্ট
+              </button>
+            </div>
+          ` : ''}
+        </div>`;
+    });
+  });
+}
+
+function loadAdminReports() {
+  const container = document.getElementById('adminReportsListContainer');
+  container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:15px;">রিপোর্ট লোড হচ্ছে...</div>';
+
+  databaseRef.ref('adminReports').on('value', snap => {
+    container.innerHTML = '';
+    const reports = snap.val() || {};
+    const keys = Object.keys(reports).reverse();
+
+    if (!keys.length) {
+      container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">কোনো রিপোর্ট নেই</div>';
+      return;
+    }
+
+    keys.forEach(k => {
+      const rep = reports[k];
+      container.innerHTML += `
+        <div style="background:rgba(255,255,255,0.03); border:1.5px solid #ef4444; border-radius:14px; padding:12px;">
+          <div style="display:flex; justify-content:space-between;">
+            <b style="color:#ef4444; font-size:13px;">টিকিট: ${rep.ticketId || rep.reportId}</b>
+            <span class="status-pill ${rep.status==='Resolved'?'st-approved':'st-rejected'}">${rep.status||'Pending'}</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-main); margin-top:4px;">
+            <b>অভিযুক্ত:</b> ${escapeHTML(rep.targetInfo)}
+          </div>
+          <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+            <b>বিবরণ:</b> ${escapeHTML(rep.reason)}
+          </div>
+          <div style="font-size:10px; color:var(--vip-gold); margin-top:4px;">
+            <b>রিপোর্ট টাইম:</b> ${rep.reportTime} | <b>আইপি:</b> ${rep.userIp || 'N/A'}
+          </div>
+          ${rep.status !== 'Resolved' ? `
+            <button onclick="adminResolveReport('${k}')" class="top-btn" style="width:100%; margin-top:8px; background:#10b981; color:#000;">
+              <i class="fa-solid fa-check-double"></i> সমাধান হিসেবে চিহ্নিত করুন
+            </button>
+          ` : ''}
+        </div>`;
+    });
+  });
+}
+
+async function adminSendWhatsappCode(uid, phone) {
+  const randomCode = Math.floor(100000 + Math.random() * 900000);
+  await databaseRef.ref(`verificationRequests/${uid}`).update({
+    adminOtp: randomCode,
+    whatsappOtpSent: true
+  });
+  
+  const msg = encodeURIComponent(`Account Bazar Pro: আপনার সিকিউরিটি ভেরিফিকেশন ও আইপি অ্যাক্টিভেশন কোড হলো: ${randomCode}। এটি অ্যাপে সাবমিট করে ভেরিফাই সম্পন্ন করুন।`);
+  window.open(`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${msg}`, '_blank');
+  showToast(`হোয়াটসঅ্যাপ কোড ${randomCode} তৈরি হয়েছে!`, 'success');
+}
+
+async function adminApproveKyc(uid) {
+  await databaseRef.ref(`verificationRequests/${uid}`).update({ status: 'Approved', ipStatus: 'Active' });
+  await databaseRef.ref(`users/${uid}`).update({ isVerified: true, verificationPending: false, ipStatus: 'Active' });
+  await databaseRef.ref(`notifications/users/${uid}`).push({
+    type: 'success', title: 'KYC ভেরিফিকেশন সম্পন্ন!', body: 'আপনার একাউন্ট ও আইপি সফলভাবে একটিভ করা হয়েছে।', timestamp: Date.now()
+  });
+  showToast('✅ ইউজার ভেরিফিকেশন ও আইপি একটিভ সম্পন্ন!', 'success');
+}
+
+async function adminRejectKyc(uid) {
+  const reason = prompt("রিজেক্ট করার কারণ লিখুন:");
+  await databaseRef.ref(`verificationRequests/${uid}`).update({ status: 'Rejected', rejectReason: reason || 'অসম্পূর্ণ তথ্য' });
+  await databaseRef.ref(`users/${uid}`).update({ isVerified: false, verificationPending: false });
+  await databaseRef.ref(`notifications/users/${uid}`).push({
+    type: 'issue', title: 'KYC ভেরিফিকেশন রিজেক্ট হয়েছে', body: reason || 'সঠিক তথ্য ও ছবি দিয়ে আবার চেষ্টা করুন।', timestamp: Date.now()
+  });
+  showToast('❌ রিকোয়েস্ট রিজেক্ট করা হয়েছে!', 'error');
+}
+
+async function adminResolveReport(ticketId) {
+  await databaseRef.ref(`adminReports/${ticketId}`).update({ status: 'Resolved' });
+  showToast('অভিযোগ সমাধান সম্পন্ন!', 'success');
+}
+
+// =========================================================================
+// 🌟 ৫. ফ্লোটিং অ্যাসিস্ট্যান্ট ও ড্র্যাগ লজিক 🌟
 // =========================================================================
 const floatingBubble = document.getElementById('floatingAssistantBubble');
 const floatingMenu = document.getElementById('floatingAssistantMenu');
@@ -1132,7 +2471,7 @@ async function executeQuick2FA() {
         await navigator.clipboard.writeText(code);
       }
       SoundFX.playWin();
-      showToast(`🔑 2FA কোড [ ${code} ] তৈরি ও ক্লিপবোর্ডে কপি হয়েছে!`, "success");
+      showToast(`🔑 2FA কোড [ ${code} ] তৈরি ও কপি হয়েছে!`, "success");
       floatingMenu.style.display = 'none';
     } else {
       showToast("কোড জেনারেট ব্যর্থ হয়েছে!", "error");
@@ -1207,16 +2546,15 @@ function quickOpenGoogleSheetHub() {
 }
 
 // =========================================================================
-// 🌟 ৪. অ্যাডমিন কন্ট্রোলড স্পিন চাকা (টাকা দেখা যাবে + ওয়েটেড র্যান্ডম) 🌟
+// 🌟 ৬. স্পিন চাকা ও রিওয়ার্ডেড বিজ্ঞাপন 🌟
 // =========================================================================
-// অ্যাডমিন যেকোনো সময় ফায়ারবেস থেকে এই আইটেম ও ওয়েট কন্ট্রোল করতে পারবে
 let spinItems = [
-  { amount: 2,  weight: 55, color: "#f59e0b" }, // ৫৫% সম্ভাবনা (২ টাকা)
-  { amount: 5,  weight: 25, color: "#10b981" }, // ২৫% সম্ভাবনা (৫ টাকা)
-  { amount: 10, weight: 14, color: "#ec4899" }, // ১৪% সম্ভাবনা (১০ টাকা)
-  { amount: 15, weight: 4,  color: "#3b82f6" }, // ৪% সম্ভাবনা (১৫ টাকা)
-  { amount: 20, weight: 1.8,color: "#8b5cf6" }, // ১.৮% সম্ভাবনা (২০ টাকা)
-  { amount: 50, weight: 0.2,color: "#fde047" }  // ০.২% সম্ভাবনা (৫০ টাকা - খুবই রেয়ার)
+  { amount: 2,  weight: 55, color: "#f59e0b" }, 
+  { amount: 5,  weight: 25, color: "#10b981" }, 
+  { amount: 10, weight: 14, color: "#ec4899" }, 
+  { amount: 15, weight: 4,  color: "#3b82f6" }, 
+  { amount: 20, weight: 1.8,color: "#8b5cf6" }, 
+  { amount: 50, weight: 0.2,color: "#fde047" }  
 ];
 
 function drawSpinWheelCanvas() {
@@ -1241,15 +2579,12 @@ function drawSpinWheelCanvas() {
     ctx.strokeStyle = "rgba(0,0,0,0.3)";
     ctx.stroke();
 
-    // স্লাইসের ভেতরে টাকার টেক্সট স্পষ্টভাবে আঁকা
     ctx.save();
     ctx.translate(radius, radius);
     ctx.rotate(angle + sliceAngle / 2);
     ctx.textAlign = "right";
     ctx.fillStyle = (spinItems[i].amount === 50) ? "#000" : "#ffffff";
     ctx.font = "bold 15px Segoe UI, sans-serif";
-    ctx.shadowColor = "rgba(0,0,0,0.6)";
-    ctx.shadowBlur = 4;
     ctx.fillText(`৳${spinItems[i].amount}`, radius - 18, 5);
     ctx.restore();
   }
@@ -1290,8 +2625,7 @@ function closeSpinModal() {
 async function triggerSpinWithRewardedAd() {
   SoundFX.playClick();
   const uid = auth.currentUser.uid;
-  const userRef = databaseRef.ref(`users/${uid}`);
-  const snap = await userRef.child('lastSpinTime').once('value');
+  const snap = await databaseRef.ref(`users/${uid}/lastSpinTime`).once('value');
   const lastTime = snap.val() || 0;
   const oneDay = 24 * 60 * 60 * 1000;
 
@@ -1301,9 +2635,10 @@ async function triggerSpinWithRewardedAd() {
     return;
   }
 
-  // ১৫ সেকেন্ড রিওয়ার্ডেড বিজ্ঞাপন প্রদর্শন
+  const adFrame = document.getElementById('rewardedDirectAdIframe');
+  if (adFrame) adFrame.src = liveDirectAdLink1;
+
   document.getElementById('spinRewardedAdModal').style.display = 'flex';
-  AdsterraEngine.renderAd('adsterraRewardedContainer');
   startRewardedAdCountdown();
 }
 
@@ -1316,7 +2651,7 @@ function startRewardedAdCountdown() {
   claimBtn.disabled = true;
   claimBtn.style.background = 'gray';
   claimBtn.style.cursor = 'not-allowed';
-  claimBtn.innerText = 'অপেক্ষা করুন...';
+  claimBtn.innerText = 'বিজ্ঞাপন চলছে... অপেক্ষা করুন';
 
   if (rewardedCountdownInterval) clearInterval(rewardedCountdownInterval);
   rewardedCountdownInterval = setInterval(() => {
@@ -1328,7 +2663,7 @@ function startRewardedAdCountdown() {
       claimBtn.style.background = 'linear-gradient(135deg, #fde047 0%, #f59e0b 100%)';
       claimBtn.style.cursor = 'pointer';
       claimBtn.style.color = '#000';
-      claimBtn.innerHTML = '<i class="fa-solid fa-play"></i> বিজ্ঞাপন সম্পন্ন! স্পিন শুরু করুন';
+      claimBtn.innerHTML = '<i class="fa-solid fa-play"></i> বিজ্ঞাপন সম্পন্ন! স্পিন ঘুরান';
       SoundFX.playWin();
     }
   }, 1000);
@@ -1344,8 +2679,6 @@ let currentWheelRotation = 0;
 async function executeDailySpin() {
   if (isSpinning) return;
   const uid = auth.currentUser.uid;
-  const userRef = databaseRef.ref(`users/${uid}`);
-
   isSpinning = true;
   document.getElementById('startSpinActionBtn').disabled = true;
 
@@ -1354,10 +2687,8 @@ async function executeDailySpin() {
   const numSlices = spinItems.length;
   const sliceDegrees = 360 / numSlices;
   
-  // পয়েন্টার রয়েছে ১২ টার কাঁটায় (টপ বা 270 ডিগ্রিতে)
   const targetSliceDegree = (result.index * sliceDegrees) + (sliceDegrees / 2);
-  const randomRounds = 360 * 5; 
-  currentWheelRotation += randomRounds + (360 - targetSliceDegree) + 270;
+  currentWheelRotation += (360 * 5) + (360 - targetSliceDegree) + 270;
 
   const canvas = document.getElementById('mainSpinCanvas');
   canvas.style.transform = `rotate(${currentWheelRotation}deg)`;
@@ -1367,11 +2698,13 @@ async function executeDailySpin() {
     document.getElementById('startSpinActionBtn').disabled = false;
     SoundFX.playWin();
 
-    // ফায়ারবেস ব্যালেন্স সুরক্ষিত ট্রানজাকশন
     if (!isNaN(wonAmount) && wonAmount > 0) {
-      await userRef.child('withdrawableBalance').transaction(c => Number((Number(c || 0) + wonAmount).toFixed(2)));
-      await userRef.child('availableBalance').transaction(c => Number((Number(c || 0) + wonAmount).toFixed(2)));
-      await userRef.child('lastSpinTime').set(Date.now());
+      await databaseRef.ref(`users/${uid}/withdrawableBalance`).transaction(c => Number((Number(c || 0) + wonAmount).toFixed(2)));
+      await databaseRef.ref(`users/${uid}/availableBalance`).transaction(c => Number((Number(c || 0) + wonAmount).toFixed(2)));
+      await databaseRef.ref(`users/${uid}/lastSpinTime`).set(Date.now());
+      await databaseRef.ref(`notifications/users/${uid}`).push({
+        type: 'success', title: 'স্পিন বোনাস জিতেছেন!', body: `লাকি স্পিন থেকে ৳${wonAmount} টাকা আপনার ব্যালেন্সে যোগ হয়েছে।`, timestamp: Date.now()
+      });
     }
 
     document.getElementById('spinRewardDisplayBox').innerText = `অভিনন্দন! আপনি জিতেছেন ৳${wonAmount} টাকা ক্যাশ বোনাস! 🎉`;
@@ -1380,7 +2713,7 @@ async function executeDailySpin() {
 }
 
 // =========================================================================
-// 🌟 ৫. উইথড্র ও ইন্টারস্টিশিয়াল অ্যাড হ্যান্ডলিং 🌟
+// 🌟 ৭. উইথড্র ও রেফারেল কমিশন ইঞ্জিন 🌟
 // =========================================================================
 let pendingWithdrawPayload = null;
 
@@ -1397,9 +2730,10 @@ function handleWithdrawPreCheck() {
 
   pendingWithdrawPayload = { method, accountNo, amt };
   
-  // উইথড্র ইন্টারস্টিশিয়াল বিজ্ঞাপন প্রদর্শন
+  const withdrawFrame = document.getElementById('withdrawDirectAdIframe');
+  if (withdrawFrame) withdrawFrame.src = liveDirectAdLink2;
+
   document.getElementById('withdrawInterstitialModal').style.display = 'flex';
-  AdsterraEngine.renderAd('adsterraWithdrawAdSlot');
 }
 
 function executeActualWithdrawal() {
@@ -1408,7 +2742,8 @@ function executeActualWithdrawal() {
 
   const { method, accountNo, amt } = pendingWithdrawPayload;
   const netPayable = amt - WITHDRAW_FEE_AMOUNT;
-  const userRef = databaseRef.ref(`users/${auth.currentUser.uid}`);
+  const uid = auth.currentUser.uid;
+  const userRef = databaseRef.ref(`users/${uid}`);
 
   userRef.transaction(cur => {
     if (!cur) return cur;
@@ -1417,21 +2752,54 @@ function executeActualWithdrawal() {
     cur.withdrawableBalance = Number((wBal - amt).toFixed(2));
     cur.availableBalance = cur.withdrawableBalance;
     return cur;
-  }, (err, comm) => {
+  }, async (err, comm) => {
     if (err || !comm) { showToast('ব্যালেন্স অপর্যাপ্ত!', 'error'); return; }
     const reqId = "WD-" + Date.now().toString().slice(-6);
-    databaseRef.ref(`withdrawRequests/${auth.currentUser.uid}/${reqId}`).set({
+    
+    await databaseRef.ref(`withdrawRequests/${uid}/${reqId}`).set({
       requestId: reqId, method: method, accountNo: accountNo, requestedAmount: amt,
       systemFee: WITHDRAW_FEE_AMOUNT, amount: netPayable, status: 'Pending', timestamp: Date.now()
-    }).then(() => {
-      document.getElementById('withdrawAccountInput').value = '';
-      document.getElementById('withdrawAmountInput').value = '';
-      calculateWithdrawFee();
-      SoundFX.playWin();
-      pendingWithdrawPayload = null;
-      showToast(`উইথড্র রিকোয়েস্ট সফল! আপনি পাবেন ৳${netPayable.toFixed(2)}`, 'success');
     });
+
+    processReferralWithdrawCommission(uid, amt);
+
+    document.getElementById('withdrawAccountInput').value = '';
+    document.getElementById('withdrawAmountInput').value = '';
+    calculateWithdrawFee();
+    SoundFX.playWin();
+    pendingWithdrawPayload = null;
+    showToast(`উইথড্র রিকোয়েস্ট সফল! আপনি পাবেন ৳${netPayable.toFixed(2)}`, 'success');
   });
+}
+
+async function processReferralWithdrawCommission(withdrawerUid, withdrawAmt) {
+  try {
+    const snap = await databaseRef.ref(`users/${withdrawerUid}`).once('value');
+    const uData = snap.val();
+    if (!uData || !uData.referredBy) return;
+
+    const refCode = uData.referredBy;
+    if (refCode === 'ABP1000' || refCode === 'VIP100') return;
+
+    const refSnap = await databaseRef.ref('users').orderByChild('referralCode').equalTo(refCode).once('value');
+    if (refSnap.exists()) {
+      const refUserData = refSnap.val();
+      const refUid = Object.keys(refUserData)[0];
+      if (refUid && refUid !== withdrawerUid) {
+        const commAmt = currentReferralWithdrawCommission;
+        await databaseRef.ref(`users/${refUid}/withdrawableBalance`).transaction(cur => Number((Number(cur || 0) + commAmt).toFixed(2)));
+        await databaseRef.ref(`users/${refUid}/availableBalance`).transaction(cur => Number((Number(cur || 0) + commAmt).toFixed(2)));
+        await databaseRef.ref(`users/${refUid}/totalReferralEarned`).transaction(cur => Number((Number(cur || 0) + commAmt).toFixed(2)));
+
+        databaseRef.ref(`users/${refUid}/referralCommissions`).push({
+          fromUser: uData.displayName || 'Member',
+          withdrawnAmount: withdrawAmt,
+          commission: commAmt,
+          timestamp: Date.now()
+        });
+      }
+    }
+  } catch (err) {}
 }
 
 function calculateWithdrawFee() {
@@ -1441,23 +2809,65 @@ function calculateWithdrawFee() {
   document.getElementById('lblNetPayableAmt').innerText = net.toFixed(2);
 }
 
-// 🌟 পুশ নোটিফিকেশন সেটআপ (FCM) 🌟
-async function initPushNotification(uid) {
-  if (!messaging) return;
-  try {
-    const permission = await Notification.requestPermission();
-    if (permission === 'granted') {
-      const token = await messaging.getToken();
-      if (token) {
-        databaseRef.ref(`users/${uid}/fcmToken`).set(token);
-      }
-    }
-  } catch (err) {
-    console.log("FCM Setup:", err);
+// =========================================================================
+// 🌟 ৮. রেফার সার্চ ও লিডারবোর্ড 🌟
+// =========================================================================
+function openReferralSearchModal() {
+  SoundFX.playClick();
+  document.getElementById('referralSearchModal').style.display = 'flex';
+  const myRef = currentUserData?.referralCode || '';
+  if (myRef) {
+    document.getElementById('searchReferralCodeInput').value = myRef;
+    handleSearchReferralCode();
   }
 }
+function closeReferralSearchModal() {
+  document.getElementById('referralSearchModal').style.display = 'none';
+}
 
-// 🌟 উইকলি রেফারেল লিডারবোর্ড 🌟
+function handleSearchReferralCode() {
+  const code = (document.getElementById('searchReferralCodeInput').value || '').trim().toUpperCase();
+  const summary = document.getElementById('referralSearchResultSummary');
+  const container = document.getElementById('referralMembersListContainer');
+  
+  if (!code) { showToast('একটি রেফার কোড দিন', 'error'); return; }
+
+  summary.innerText = "মেম্বার তথ্য খোঁজা হচ্ছে...";
+  container.innerHTML = '';
+
+  databaseRef.ref('users').orderByChild('referredBy').equalTo(code).once('value', snap => {
+    const list = snap.val() || {};
+    const uids = Object.keys(list);
+
+    if (!uids.length) {
+      summary.innerHTML = `রেফার কোড [${code}] এর অধীনে কোনো মেম্বার পাওয়া যায়নি!`;
+      container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">কোনো ইউজার যুক্ত নেই</div>';
+      return;
+    }
+
+    summary.innerHTML = `রেফার কোড <b>${code}</b> এর মোট মেম্বার: <span style="color:#10b981;">${uids.length} জন</span>`;
+    
+    uids.forEach(uid => {
+      const u = list[uid];
+      const joinedDate = u.createdAt ? new Date(u.createdAt).toLocaleDateString('bn-BD') : 'তথ্য নেই';
+      const bal = (u.withdrawableBalance || u.availableBalance || 0).toFixed(2);
+      const isVer = u.isVerified ? '✅ ভেরিফাইড' : '⏳ আনভেরিফাইড';
+
+      container.innerHTML += `
+        <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <b style="color:var(--text-main); font-size:13px;">${escapeHTML(u.displayName || 'Member')}</b>
+            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">ID: ${escapeHTML(u.userId || uid.slice(0,6))} | জয়েন: ${joinedDate}</div>
+            <div style="font-size:10px; color:#10b981; font-weight:bold; margin-top:2px;">${isVer}</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="status-pill st-approved" style="font-size:9px;">ব্যালেন্স: ৳${bal}</span>
+          </div>
+        </div>`;
+    });
+  });
+}
+
 function listenWeeklyReferralLeaderboard() {
   databaseRef.ref('users').on('value', snap => {
     const users = snap.val() || {};
@@ -1500,32 +2910,63 @@ function listenWeeklyReferralLeaderboard() {
   });
 }
 
-function openForgotPasswordModal() {
+// =========================================================================
+// 🌟 ৯. ইউজার ও অ্যাকাউন্ট রিপোর্ট ট্র্যাকার 🌟
+// =========================================================================
+function openReportModal(targetInfo = '') {
   SoundFX.playClick();
-  document.getElementById('loginCard').style.display = 'none';
-  document.getElementById('signupCard').style.display = 'none';
-  document.getElementById('forgotPassCard').style.display = 'block';
-  const loginMail = document.getElementById('loginEmail').value.trim();
-  if (loginMail) document.getElementById('forgotPassEmailInput').value = loginMail;
+  document.getElementById('reportTargetUserInput').value = targetInfo;
+  document.getElementById('reportModal').style.display = 'flex';
+}
+function closeReportModal() {
+  document.getElementById('reportModal').style.display = 'none';
 }
 
-function closeForgotPasswordModal() {
-  document.getElementById('forgotPassCard').style.display = 'none';
-  document.getElementById('loginCard').style.display = 'block';
-}
-
-function submitForgotPasswordAction() {
+async function submitUserReport() {
   SoundFX.playClick();
-  const email = document.getElementById('forgotPassEmailInput').value.trim();
-  if (!email) { showToast('দয়া করে আপনার জিমেইলটি লিখুন!', 'error'); return; }
-  auth.sendPasswordResetEmail(email).then(() => {
-    showToast('✅ পাসওয়ার্ড রিসেট লিংক আপনার জিমেইলে পাঠানো হয়েছে!', 'success');
-    closeForgotPasswordModal();
-  }).catch(e => showToast(e.message, 'error'));
+  const target = document.getElementById('reportTargetUserInput').value.trim();
+  const reason = document.getElementById('reportReasonInput').value.trim();
+
+  if (!target || !reason) {
+    showToast('অভিযুক্ত আইডি ও অভিযোগের কারণ লিখুন', 'error');
+    return;
+  }
+
+  const repId = "REP-" + Date.now().toString().slice(-6);
+  const now = new Date();
+  const reportTimeStr = now.toLocaleDateString('bn-BD') + " " + now.toLocaleTimeString('bn-BD');
+
+  try {
+    await databaseRef.ref('adminReports/' + repId).set({
+      ticketId: repId,
+      reportedByUid: auth.currentUser.uid,
+      reportedByEmail: auth.currentUser.email,
+      targetInfo: target,
+      reason: reason,
+      userIp: userLiveIp,
+      status: 'Pending',
+      reportTime: reportTimeStr,
+      timestamp: Date.now()
+    });
+
+    await databaseRef.ref(`notifications/users/${auth.currentUser.uid}`).push({
+      type: 'pending',
+      title: `রিপোর্ট টিকিট ${repId} গ্রহণ করা হয়েছে`,
+      body: `অভিযোগ (${target}): প্রসেসিং অবস্থায় রয়েছে।`,
+      timestamp: Date.now()
+    });
+
+    closeReportModal();
+    document.getElementById('reportReasonInput').value = '';
+    SoundFX.playWin();
+    showToast(`✅ রিপোর্ট সাবমিট হয়েছে! টিকিট আইডি: ${repId}`, 'success');
+  } catch(e) {
+    showToast(e.message, 'error');
+  }
 }
 
 // =========================================================================
-// 🌟 ৬. শক্তিশালী WebRTC লাইভ কল সংযোগ 🌟
+// 🌟 ১০. WebRTC লাইভ কলিং 🌟
 // =========================================================================
 let pc = null;
 let localStream = null;
@@ -1575,9 +3016,7 @@ async function initiateLiveCall(type, targetUid = 'admin') {
     };
 
     pc.onicecandidate = e => {
-      if (e.candidate) {
-        databaseRef.ref('liveCalls/' + targetUid).update({ candidate: e.candidate.toJSON() });
-      }
+      if (e.candidate) databaseRef.ref('liveCalls/' + targetUid).update({ candidate: e.candidate.toJSON() });
     };
 
     pc.oniceconnectionstatechange = () => {
@@ -1630,9 +3069,7 @@ async function acceptIncomingCall() {
     };
 
     pc.onicecandidate = e => {
-      if (e.candidate) {
-        databaseRef.ref('liveCalls/' + data.callerUid).update({ candidate: e.candidate.toJSON() });
-      }
+      if (e.candidate) databaseRef.ref('liveCalls/' + data.callerUid).update({ candidate: e.candidate.toJSON() });
     };
 
     pc.oniceconnectionstatechange = () => {
@@ -1678,11 +3115,11 @@ function endWebRTCCall(notify = true) {
   document.getElementById('callOverlay').style.display = 'none';
 }
 
-function callAdminDirect(type) {
-  initiateLiveCall(type, 'admin');
-}
+function callAdminDirect(type) { initiateLiveCall(type, 'admin'); }
 
-// 🌟 চ্যাট ও ভয়েস মেসেজিং 🌟
+// =========================================================================
+// 🌟 ১১. মেগা কমিউনিটি চ্যাট ও মেসেজিং 🌟
+// =========================================================================
 function sendTelegramGroupMessage(customMedia = null) {
   const txtInp = document.getElementById('tgTextInput');
   const text = txtInp ? txtInp.value.trim() : '';
@@ -1883,17 +3320,41 @@ function deleteGroupMessage(msgId) {
   }
 }
 
-// 🌟 সাইন-আপ ও গুগল লগইন 🌟
-async function awardReferralBonus(refCode) {
+// =========================================================================
+// 🌟 ১২. অথেনটিকেশন, ফরগট পাসওয়ার্ড ও অ্যাকাউন্ট ম্যানেজমেন্ট 🌟
+// =========================================================================
+function openForgotPasswordModal() {
+  SoundFX.playClick();
+  document.getElementById('loginCard').style.display = 'none';
+  document.getElementById('signupCard').style.display = 'none';
+  document.getElementById('forgotPassCard').style.display = 'block';
+}
+function closeForgotPasswordModal() {
+  SoundFX.playClick();
+  document.getElementById('forgotPassCard').style.display = 'none';
+  document.getElementById('loginCard').style.display = 'block';
+}
+function submitForgotPasswordAction() {
+  SoundFX.playClick();
+  const email = document.getElementById('forgotPassEmailInput').value.trim();
+  if (!email) return showToast('আপনার রেজিস্টার্ড জিমেইল লিখুন', 'error');
+  auth.sendPasswordResetEmail(email).then(() => {
+    showToast('✅ পাসওয়ার্ড রিসেট লিংক আপনার জিমেইলে পাঠানো হয়েছে!', 'success');
+    closeForgotPasswordModal();
+  }).catch(e => showToast(e.message, 'error'));
+}
+
+async function awardReferralSignupBonus(refCode) {
   if (!refCode || refCode === 'ABP1000' || refCode === 'VIP100') return;
   try {
     const snap = await databaseRef.ref('users').orderByChild('referralCode').equalTo(refCode).once('value');
     if (snap.exists()) {
-      const refUserData = snap.val();
-      const refUid = Object.keys(refUserData)[0];
+      const refUid = Object.keys(snap.val())[0];
       if (refUid) {
-        databaseRef.ref(`users/${refUid}/withdrawableBalance`).transaction(cur => Number((Number(cur || 0) + REFERRAL_BONUS_AMOUNT).toFixed(2)));
-        databaseRef.ref(`users/${refUid}/availableBalance`).transaction(cur => Number((Number(cur || 0) + REFERRAL_BONUS_AMOUNT).toFixed(2)));
+        const bonus = currentReferralSignupBonus;
+        databaseRef.ref(`users/${refUid}/withdrawableBalance`).transaction(cur => Number((Number(cur || 0) + bonus).toFixed(2)));
+        databaseRef.ref(`users/${refUid}/availableBalance`).transaction(cur => Number((Number(cur || 0) + bonus).toFixed(2)));
+        databaseRef.ref(`users/${refUid}/totalReferralEarned`).transaction(cur => Number((Number(cur || 0) + bonus).toFixed(2)));
       }
     }
   } catch (err) {}
@@ -1903,18 +3364,10 @@ async function handleSignUp() {
   SoundFX.playClick();
   const name = document.getElementById('signupName').value.trim();
   const email = document.getElementById('signupEmail').value.trim();
-  const ref = document.getElementById('signupRef').value.trim().toUpperCase();
+  const ref = document.getElementById('signupRef').value.trim().toUpperCase() || 'ABP1000';
   const pass = document.getElementById('signupPass').value.trim();
 
-  if (!name || !email || pass.length < 6) { showToast('দয়া করে সকল তথ্য পূরণ করুন', 'error'); return; }
-  if (!ref) { showToast('❌ রেফার কোড দেওয়া আবশ্যক!', 'error'); return; }
-
-  let refValid = (ref === 'ABP1000' || ref === 'VIP100');
-  if (!refValid) {
-    const snap = await databaseRef.ref('users').orderByChild('referralCode').equalTo(ref).once('value');
-    if (snap.exists()) refValid = true;
-  }
-  if (!refValid) { showToast('❌ সঠিক রেফার কোড দিন (যেমন: ABP1000)', 'error'); return; }
+  if (!name || !email || pass.length < 6) { showToast('সকল তথ্য পূরণ করুন', 'error'); return; }
 
   try {
     const cred = await auth.createUserWithEmailAndPassword(email, pass);
@@ -1929,11 +3382,12 @@ async function handleSignUp() {
       photoURL: "https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png",
       referralCode: refCode, referredBy: ref,
       country: detectedCountry, regionState: detectedRegionState,
-      availableBalance: 0, withdrawableBalance: 0, totalWithdrawn: 0,
-      emailVerified: false, createdAt: Date.now()
+      clientIp: userLiveIp, ipStatus: 'Inactive',
+      availableBalance: 0, withdrawableBalance: 0, totalWithdrawn: 0, totalReferralEarned: 0,
+      isVerified: false, emailVerified: false, createdAt: Date.now()
     });
 
-    await awardReferralBonus(ref);
+    await awardReferralSignupBonus(ref);
     document.getElementById('signupCard').style.display = 'none';
     document.getElementById('loginCard').style.display = 'none';
     document.getElementById('verifyEmailAddressDisplay').innerText = email;
@@ -1946,7 +3400,7 @@ function handleLogin() {
   SoundFX.playClick();
   const email = document.getElementById('loginEmail').value.trim();
   const pass = document.getElementById('loginPass').value.trim();
-  if (!email || !pass) { showToast('ইমেইল ও পাসওয়ার্ড প্রদান করুন', 'error'); return; }
+  if (!email || !pass) { showToast('ইমেইল ও পাসওয়ার্ড দিন', 'error'); return; }
 
   auth.signInWithEmailAndPassword(email, pass).then(cred => {
     const user = cred.user;
@@ -1976,687 +3430,11 @@ function handleGoogleSignIn() {
       const refCode = "ABP" + Math.floor(1000 + Math.random() * 9000);
       const customId = "ABP-" + Math.floor(100000 + Math.random() * 900000);
       await databaseRef.ref('users/' + uid).set({
-        uid: uid, userId: customId,
-        displayName: user.displayName || 'Google Member',
-        email: user.email,
-        photoURL: user.photoURL || "https://i.postimg.cc/Zqs1kN4L/file-00000000e9388206a48900a556a98466.png",
-        referralCode: refCode, referredBy: 'ABP1000',
-        country: detectedCountry, regionState: detectedRegionState,
-        availableBalance: 0, withdrawableBalance: 0, totalWithdrawn: 0,
-        emailVerified: true, createdAt: Date.now()
-      });
-    } else {
-      await databaseRef.ref('users/' + uid).update({ emailVerified: true });
-    }
-    document.getElementById('authContainer').style.display = 'none';
-    showToast('গুগল লগইন সফল! স্বাগতম।', 'success');
-  }).catch(e => showToast(e.message, 'error'));
-}
-
-async function checkIfUserVerified() {
-  if (auth.currentUser) {
-    await auth.currentUser.reload();
-    if (auth.currentUser.emailVerified) {
-      await databaseRef.ref('users/' + auth.currentUser.uid).update({ emailVerified: true });
-      document.getElementById('authContainer').style.display = 'none';
-      showToast('জিমেইল সফলভাবে ভেরিফাইড হয়েছে! ✅', 'success');
-    } else {
-      showToast('❌ এখনো ভেরিফাই হয়নি! ইনবক্সে লিংকে ক্লিক করুন।', 'error');
-    }
-  }
-}
-
-function resendVerificationMail() {
-  if (auth.currentUser) {
-    auth.currentUser.sendEmailVerification().then(() => {
-      showToast('✅ ভেরিফিকেশন লিংক পুনরায় পাঠানো হয়েছে!', 'success');
-    }).catch(e => showToast(e.message, 'error'));
-  }
-}
-
-function cancelVerificationAndLogout() {
-  auth.signOut().then(() => {
-    document.getElementById('verifyPendingCard').style.display = 'none';
-    document.getElementById('loginCard').style.display = 'block';
-  });
-}
-
-function handleLogout() {
-  if (confirm("লগআউট করতে চান?")) auth.signOut().then(() => location.reload());
-}
-
-auth.onAuthStateChanged(user => {
-  if (user) {
-    if (!user.emailVerified) {
-      document.getElementById('authContainer').style.display = 'flex';
-      document.getElementById('loginCard').style.display = 'none';
-      document.getElementById('signupCard').style.display = 'none';
-      document.getElementById('verifyEmailAddressDisplay').innerText = user.email;
-      document.getElementById('verifyPendingCard').style.display = 'block';
-    } else {
-      document.getElementById('authContainer').style.display = 'none';
-      initUserData(user.uid);
-      listenTelegramGroupMessages();
-      setupCallSignalingListener(user.uid);
-      detectUserCountryAndRegion();
-      initPushNotification(user.uid);
-    }
-  } else {
-    document.getElementById('authContainer').style.display = 'flex';
-    document.getElementById('loginCard').style.display = 'block';
-    document.getElementById('signupCard').style.display = 'none';
-    document.getElementById('verifyPendingCard').style.display = 'none';
-    document.getElementById('forgotPassCard').style.display = 'none';
-  }
-});
-
-function initUserData(uid) {
-  databaseRef.ref('users/' + uid).on('value', snap => {
-    currentUserData = snap.val() || {};
-    const bal = parseFloat(currentUserData.withdrawableBalance || currentUserData.availableBalance || 0).toFixed(2);
-    
-    document.getElementById('valWithdrawableBal').innerText = bal;
-    document.getElementById('wdScreenCurrentBal').innerText = bal;
-    document.getElementById('profileTotalBal').innerText = bal;
-
-    document.getElementById('profileName').querySelector('span').innerText = currentUserData.displayName || 'User';
-    document.getElementById('profileEmail').innerText = currentUserData.email || '';
-    document.getElementById('profileUserId').innerText = "ID: " + (currentUserData.userId || uid.slice(0,8));
-    document.getElementById('profileRefCode').innerText = currentUserData.referralCode || 'ABP1000';
-    
-    if (currentUserData.photoURL) {
-      document.getElementById('userDisplayAvatar').src = currentUserData.photoURL;
-    }
-    checkAndUpdateUserVerification(uid);
-  });
-
-  listenWithdrawMethods();
-  listenDynamicCategories();
-  listenYouTubeTutorials();
-  listenSubmissionsAndSold(uid);
-  listenLeaderboard();
-  listenWeeklyReferralLeaderboard();
-  listenWithdrawals(uid);
-  listenAdminConfig();
-  listenAdminSpinConfig();
-}
-
-function checkAndUpdateUserVerification(uid) {
-  databaseRef.ref('withdrawRequests/' + uid).once('value', wSnap => {
-    const wData = wSnap.val() || {};
-    let totalWithdrawn = 0;
-    let hasSuccessfulWithdraw = false;
-
-    Object.values(wData).forEach(item => {
-      if (item.status === 'Paid') {
-        hasSuccessfulWithdraw = true;
-        totalWithdrawn += parseFloat(item.amount || 0);
-      }
-    });
-
-    userTotalWithdrawnLifetime = totalWithdrawn;
-    document.getElementById('valTotalWithdrawn').innerText = totalWithdrawn.toFixed(2);
-    document.getElementById('profileLifetimeWithdrawn').innerText = totalWithdrawn.toFixed(2);
-
-    databaseRef.ref('submissions/' + uid).once('value', sSnap => {
-      const sData = sSnap.val() || {};
-      const hasSoldApproved = Object.values(sData).some(it => it.status === 'Approved' || it.status === 'Sold');
-
-      if (hasSuccessfulWithdraw || hasSoldApproved) {
-        isUserVerifiedSeller = true;
-        document.getElementById('profileVerificationCheck').style.display = 'inline-block';
-        document.getElementById('userVerificationBadge').className = 'status-pill st-approved';
-        document.getElementById('userVerificationBadge').innerHTML = '<i class="fa-solid fa-circle-check"></i> ✅ Verified Seller';
-      }
-    });
-  });
-}
-
-function showToast(text, type = 'success') {
-  const toast = document.getElementById('customToast');
-  document.getElementById('toastText').innerText = text;
-  toast.className = `toast-container show toast-${type}`;
-  setTimeout(() => toast.classList.remove('show'), 3500);
-}
-
-function toggleAuth(type) {
-  SoundFX.playClick();
-  document.getElementById('loginCard').style.display = type === 'login' ? 'block' : 'none';
-  document.getElementById('signupCard').style.display = type === 'signup' ? 'block' : 'none';
-  document.getElementById('forgotPassCard').style.display = 'none';
-}
-
-function toggleSidebar() {
-  SoundFX.playClick();
-  document.getElementById('sidebarDrawer').classList.toggle('open');
-  document.getElementById('sidebarOverlay').classList.toggle('show');
-}
-
-function togglePassView(id, btn) {
-  const f = document.getElementById(id);
-  f.type = f.type === "password" ? "text" : "password";
-  btn.innerText = f.type === "password" ? "👁️" : "🙈";
-}
-
-function switchMainTab(id) {
-  SoundFX.playClick();
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  const target = document.getElementById(id);
-  if (target) target.classList.add('active');
-
-  if (id === 'home') document.getElementById('navHome').classList.add('active');
-  if (id === 'telegramGroupTab') document.getElementById('navTgGroup').classList.add('active');
-  if (id === 'submitTab') document.getElementById('navSubmit').classList.add('active');
-  if (id === 'twofaTab') document.getElementById('nav2fa').classList.add('active');
-  if (id === 'withdrawScreen') document.getElementById('navWithdraw').classList.add('active');
-  if (id === 'profileTab') document.getElementById('navProfile').classList.add('active');
-  if (id === 'googleSheetScreen') loadSheetSubmissionsData();
-}
-
-function openAdminSheet() { window.open(adminSheetLink, "_blank"); }
-function chatWithAdminSupport() {
-  switchMainTab('telegramGroupTab');
-  document.getElementById('tgTextInput').value = "@Admin ";
-  document.getElementById('tgTextInput').focus();
-}
-
-function getRelativeOrDateTime(timestamp) {
-  if (!timestamp) return '';
-  const now = Date.now();
-  const diff = Math.floor((now - timestamp) / 1000);
-  if (diff < 60) return "এইমাত্র";
-  if (diff < 3600) return `${Math.floor(diff / 60)} মিনিট আগে`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)} ঘণ্টা আগে`;
-  const d = new Date(timestamp);
-  return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
-}
-
-async function detectUserCountryAndRegion() {
-  try {
-    const res = await fetch('https://ipapi.co/json/');
-    if (res.ok) {
-      const data = await res.json();
-      detectedCountry = data.country_name || "Bangladesh";
-      detectedRegionState = data.region || data.city || "Dhaka";
-      const geoText = `${detectedCountry} (${detectedRegionState})`;
-      document.getElementById('detectedGeoLocation').innerText = geoText;
-      const profGeo = document.getElementById('profileGeoBadge');
-      if (profGeo) profGeo.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${geoText}`;
-    }
-  } catch (e) {
-    detectedCountry = "Bangladesh";
-    detectedRegionState = "Dhaka";
-    document.getElementById('detectedGeoLocation').innerText = `${detectedCountry} (${detectedRegionState})`;
-  }
-}
-
-function openGiftModal() { SoundFX.playClick(); document.getElementById('giftRedeemModal').style.display = 'flex'; }
-function closeGiftModal() { document.getElementById('giftRedeemModal').style.display = 'none'; }
-function openReferModal() {
-  SoundFX.playClick();
-  if (currentUserData) document.getElementById('displayMyRefCode').innerText = currentUserData.referralCode || 'ABP1000';
-  document.getElementById('referModal').style.display = 'flex';
-}
-function closeReferModal() { document.getElementById('referModal').style.display = 'none'; }
-function copyReferralLink() {
-  SoundFX.playClick();
-  const code = currentUserData ? (currentUserData.referralCode || 'ABP1000') : 'ABP1000';
-  navigator.clipboard.writeText(code);
-  showToast(`রেফার কোড ${code} কপি হয়েছে!`, 'success');
-}
-
-function openProfileEditModal() {
-  if (currentUserData) document.getElementById('editProfileNameInput').value = currentUserData.displayName || '';
-  document.getElementById('profileEditModal').style.display = 'flex';
-}
-function closeProfileEditModal() { document.getElementById('profileEditModal').style.display = 'none'; }
-
-function saveProfileChanges() {
-  SoundFX.playClick();
-  const newName = document.getElementById('editProfileNameInput').value.trim();
-  const fileInput = document.getElementById('editProfileFileInput');
-  if (!newName) { showToast('দয়া করে আপনার নাম লিখুন', 'error'); return; }
-  const uid = auth.currentUser.uid;
-  const updates = { displayName: newName };
-
-  if (fileInput.files && fileInput.files[0]) {
-    const file = fileInput.files[0];
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      updates.photoURL = e.target.result;
-      databaseRef.ref('users/' + uid).update(updates).then(() => {
-        closeProfileEditModal();
-        showToast('প্রোফাইল আপডেট হয়েছে! ✅', 'success');
-      });
-    };
-    reader.readAsDataURL(file);
-  } else {
-    databaseRef.ref('users/' + uid).update(updates).then(() => {
-      closeProfileEditModal();
-      showToast('নাম আপডেট হয়েছে! ✅', 'success');
-    });
-  }
-}
-
-function banglaToEnglishDigits(str) {
-  const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-  return str.replace(/[০-৯]/g, d => bn.indexOf(d));
-}
-
-function loadSheetSubmissionsData() {
-  const cont = document.getElementById('googleSheetResultsList');
-  cont.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">শিট ডাটা রিফ্রেশ হচ্ছে...</div>';
-  databaseRef.ref('submissions').once('value', snap => {
-    allSheetSubmissionsCache = [];
-    const allUsersSub = snap.val() || {};
-    Object.keys(allUsersSub).forEach(uid => {
-      const userSubs = allUsersSub[uid];
-      if (userSubs && typeof userSubs === 'object') {
-        Object.values(userSubs).forEach(sub => allSheetSubmissionsCache.push({ ...sub, uid: uid }));
-      }
-    });
-    allSheetSubmissionsCache.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
-    renderSheetData(allSheetSubmissionsCache);
-  });
-}
-
-function renderSheetData(list) {
-  const cont = document.getElementById('googleSheetResultsList');
-  cont.innerHTML = '';
-  if (!list.length) {
-    cont.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">কোনো রেকর্ড পাওয়া যায়নি</div>';
-    return;
-  }
-  list.forEach(item => {
-    const dateFormatted = item.timestamp ? new Date(item.timestamp).toLocaleDateString('bn-BD') : 'অজানা';
-    const isApproved = (item.status === 'Approved' || item.status === 'Sold');
-    cont.innerHTML += `
-      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; padding:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <b style="color:var(--vip-gold); font-size:13px;">আইডি: ${escapeHTML(item.submissionId || item.id || 'N/A')}</b>
-          <span class="status-pill ${isApproved ? 'st-approved' : (item.status==='Rejected'?'st-rejected':'st-pending')}">${escapeHTML(item.status || 'Pending')}</span>
-        </div>
-        <div style="font-size:11px; color:var(--text-main); margin-top:4px;">
-          <i class="fa-solid fa-layer-group" style="color:var(--vip-gold);"></i> ${escapeHTML(item.categoryName || 'Account')}
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-muted); margin-top:6px;">
-          <span><i class="fa-regular fa-calendar"></i> ${dateFormatted}</span>
-          <span style="color:#10b981; font-weight:bold;">রেট: ${escapeHTML(item.rate || '৳০')}</span>
-        </div>
-      </div>`;
-  });
-}
-
-function handleSearchSheetData() {
-  const rawQ = (document.getElementById('sheetSearchInput').value || '').trim().toLowerCase();
-  if (!rawQ) { renderSheetData(allSheetSubmissionsCache); return; }
-  
-  const qEng = banglaToEnglishDigits(rawQ);
-  const filtered = allSheetSubmissionsCache.filter(item => {
-    const id = (item.submissionId || item.id || '').toLowerCase();
-    const cat = (item.categoryName || '').toLowerCase();
-    const ts = item.timestamp ? new Date(item.timestamp) : null;
-    const dEng = ts ? ts.toLocaleDateString('en-GB') : '';
-    const dBn = ts ? ts.toLocaleDateString('bn-BD') : '';
-    return id.includes(rawQ) || id.includes(qEng) || cat.includes(rawQ) || dBn.includes(rawQ) || dEng.includes(qEng);
-  });
-  renderSheetData(filtered);
-}
-
-function listenWithdrawals(uid) {
-  databaseRef.ref('withdrawRequests/' + uid).on('value', snap => {
-    const list = document.getElementById('userWithdrawHistoryList');
-    list.innerHTML = '';
-    const data = snap.val() || {};
-    const keys = Object.keys(data).reverse();
-    if (!keys.length) {
-      list.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:11px; padding:10px;">কোনো হিস্ট্রি নেই</div>';
-      return;
-    }
-    keys.forEach(k => {
-      const item = data[k];
-      list.innerHTML += `
-        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:14px; border:1px solid var(--glass-border); display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <b style="color:var(--text-main); font-size:13px;">৳ ${item.amount} (${escapeHTML(item.method)})</b>
-            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">মোট: ৳${item.requestedAmount || (item.amount + 10)} (ফি: ৳১০)</div>
-          </div>
-          <span class="status-pill ${item.status==='Paid'?'st-approved':(item.status==='Rejected'?'st-rejected':'st-pending')}">${item.status}</span>
-        </div>`;
-    });
-  });
-}
-
-function openUserSearchModal() { document.getElementById('userSearchModal').style.display = 'flex'; handleSearchMemberLive(); }
-function closeUserSearchModal() { document.getElementById('userSearchModal').style.display = 'none'; }
-function handleSearchMemberLive() {
-  const query = (document.getElementById('userSearchQueryInput').value || '').trim().toLowerCase();
-  const cont = document.getElementById('userSearchResultsContainer');
-  cont.innerHTML = '';
-  databaseRef.ref('users').limitToLast(50).once('value', snap => {
-    const data = snap.val() || {};
-    let count = 0;
-    Object.values(data).forEach(u => {
-      if (u.uid === auth.currentUser.uid) return;
-      const name = (u.displayName || '').toLowerCase();
-      const uId = (u.userId || '').toLowerCase();
-      if (!query || name.includes(query) || uId.includes(query)) {
-        count++;
-        cont.innerHTML += `
-          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); padding:8px 12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
-            <div style="text-align:left;">
-              <b style="color:var(--vip-gold); font-size:12px;">${escapeHTML(u.displayName||'User')}</b>
-              <div style="font-size:10px; color:var(--text-muted);">${escapeHTML(u.userId||'ABP')}</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="top-btn" style="height:28px;" onclick="startPrivateChatWith('${u.uid}', '${escapeHTML(u.displayName||'User')}'); closeUserSearchModal();"><i class="fa-solid fa-comment-dots"></i> চ্যাট</button>
-              <button class="top-btn" style="height:28px;" onclick="initiateLiveCall('video', '${u.uid}'); closeUserSearchModal();"><i class="fa-solid fa-video" style="color:#38bdf8;"></i></button>
-            </div>
-          </div>`;
-      }
-    });
-    if (count === 0) cont.innerHTML = '<div style="font-size:11px; color:var(--text-muted); padding:10px;">কোনো মেম্বার পাওয়া যায়নি</div>';
-  });
-}
-
-function startPrivateChatWith(targetUid, name) {
-  if (targetUid === auth.currentUser.uid) return;
-  activeChatTargetUid = targetUid;
-  activeChatTargetName = name;
-  document.getElementById('tgChatRoomTitle').innerText = name;
-  document.getElementById('tgChatTargetStatus').innerText = "ব্যক্তিগত ১-অন-১ চ্যাট";
-  document.getElementById('tgBackToPublicBtn').style.display = 'block';
-  listenTelegramGroupMessages();
-  showToast(`${name}-এর সাথে চ্যাট চালু হয়েছে!`);
-}
-
-function resetToPublicChat() {
-  activeChatTargetUid = 'global';
-  activeChatTargetName = 'Public';
-  document.getElementById('tgChatRoomTitle').innerText = "Account Bazar Pro মেগা কমিউনিটি";
-  document.getElementById('tgChatTargetStatus').innerText = "পাবলিক কমিউনিটি গ্রুপ";
-  document.getElementById('tgBackToPublicBtn').style.display = 'none';
-  listenTelegramGroupMessages();
-}
-
-function openReportModal(targetInfo = '') {
-  document.getElementById('reportTargetUserInput').value = targetInfo;
-  document.getElementById('reportModal').style.display = 'flex';
-}
-function closeReportModal() { document.getElementById('reportModal').style.display = 'none'; }
-function submitUserReport() {
-  SoundFX.playClick();
-  const target = document.getElementById('reportTargetUserInput').value.trim();
-  const reason = document.getElementById('reportReasonInput').value.trim();
-  if (!target || !reason) { showToast('আইডি ও অভিযোগের কারণ লিখুন', 'error'); return; }
-  const repId = "REP-" + Date.now().toString().slice(-6);
-  databaseRef.ref('adminReports/' + repId).set({
-    reportId: repId, reportedByUid: auth.currentUser.uid, targetInfo: target, reason: reason, timestamp: Date.now()
-  }).then(() => {
-    closeReportModal();
-    showToast('রিপোর্ট অ্যাডমিনের কাছে পাঠানো হয়েছে! ✅', 'success');
-  });
-}
-
-function cleanBase32Key(rawKey) { return rawKey.replace(/[\s\-_=]/g, '').toUpperCase(); }
-function base32ToUint8Array(base32Str) {
-  const clean = cleanBase32Key(base32Str);
-  if (!clean || !/^[A-Z2-7]+$/.test(clean)) return null;
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = 0, value = 0, output = [];
-  for (let i = 0; i < clean.length; i++) {
-    const idx = alphabet.indexOf(clean[i]);
-    if (idx === -1) return null;
-    value = (value << 5) | idx; bits += 5;
-    if (bits >= 8) { output.push((value >>> (bits - 8)) & 0xFF); bits -= 8; }
-  }
-  return new Uint8Array(output);
-}
-async function getTOTPCode(secretKey) {
-  const keyBytes = base32ToUint8Array(secretKey);
-  if (!keyBytes || keyBytes.length === 0) return null;
-  const epoch = Math.floor(Date.now() / 1000);
-  const counter = Math.floor(epoch / 30);
-  const buffer = new ArrayBuffer(8);
-  const view = new DataView(buffer);
-  view.setUint32(0, 0, false); view.setUint32(4, counter, false);
-  const cryptoKey = await window.crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: { name: 'SHA-1' } }, false, ['sign']);
-  const signature = await window.crypto.subtle.sign('HMAC', cryptoKey, buffer);
-  const hmac = new Uint8Array(signature);
-  const offset = hmac[hmac.length - 1] & 0x0F;
-  const binary = ((hmac[offset] & 0x7F) << 24) | ((hmac[offset + 1] & 0xFF) << 16) | ((hmac[offset + 2] & 0xFF) << 8) | (hmac[offset + 3] & 0xFF);
-  return (binary % 1000000).toString().padStart(6, '0');
-}
-async function update2FACode() {
-  const input = document.getElementById('twofaKeyInput').value;
-  const cd = document.getElementById('twofaResultCode');
-  const epoch = Math.floor(Date.now() / 1000);
-  document.getElementById('twofaTimerText').innerText = `বাকি: ${30 - (epoch % 30)} সেকেন্ড`;
-  const clean = cleanBase32Key(input);
-  if (!clean) { cd.innerText = "------"; return; }
-  try {
-    const code = await getTOTPCode(clean);
-    cd.innerText = code ? (code.slice(0, 3) + " " + code.slice(3, 6)) : "ভুল কী!";
-  } catch(e) { cd.innerText = "ত্রুটি!"; }
-}
-let totpInterval = null;
-function generateLiveTOTP() {
-  if (totpInterval) clearInterval(totpInterval);
-  update2FACode();
-  totpInterval = setInterval(update2FACode, 1000);
-}
-function copy2FACode() {
-  SoundFX.playClick();
-  const raw = document.getElementById('twofaResultCode').innerText.replace(/\s/g, '');
-  if (!raw || raw.includes('-') || raw.includes('ভুল')) return;
-  navigator.clipboard.writeText(raw);
-  showToast(`✅ কোড ${raw} কপি হয়েছে!`, 'success');
-}
-
-function listenWithdrawMethods() {
-  databaseRef.ref('withdrawMethods').on('value', snap => {
-    const select = document.getElementById('withdrawMethodSelect');
-    select.innerHTML = '';
-    const methods = snap.val();
-    if (methods && typeof methods === 'object') {
-      Object.keys(methods).forEach(k => {
-        const item = methods[k];
-        const name = typeof item === 'string' ? item : item.name;
-        if (name) select.innerHTML += `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`;
-      });
-    }
-    if (select.children.length === 0) {
-      ["বিকাশ (bKash Personal)", "নগদ (Nagad Personal)", "রকেট (Rocket)", "বাইনান্স (Binance UID)"].forEach(m => {
-        select.innerHTML += `<option value="${m}">${m}</option>`;
-      });
-    }
-  });
-}
-
-function listenDynamicCategories() {
-  databaseRef.ref('accountCategories').on('value', snap => {
-    const homeGrid = document.getElementById('homeAccountRatesGrid');
-    const submitGrid = document.getElementById('dynamicCategoryContainer');
-    homeGrid.innerHTML = ''; submitGrid.innerHTML = '';
-    const data = snap.val() || {};
-    const keys = Object.keys(data);
-    if (!keys.length) {
-      renderCat({ name: "Facebook ID (সেল দিন)", rate: "৳১০০-১৫০" }, homeGrid);
-      renderCat({ name: "Gmail ID (সেল দিন)", rate: "৳২০-৩০" }, submitGrid);
-      return;
-    }
-    keys.forEach(k => { renderCat(data[k], homeGrid); renderCat(data[k], submitGrid); });
-  });
-}
-
-function renderCat(c, cont) {
-  const el = document.createElement('div');
-  el.className = 'glass-panel';
-  el.style.textAlign = 'center';
-  el.style.padding = '12px 10px';
-  el.style.cursor = 'pointer';
-  el.innerHTML = `
-    <i class="fa-solid fa-folder-open" style="color:var(--vip-gold); font-size:24px;"></i>
-    <div style="font-size:12px; font-weight:bold; color:var(--text-main); margin-top:5px;">${escapeHTML(c.name)}</div>
-    <div style="font-size:11px; color:var(--vip-gold); font-weight:bold; margin-top:2px;">রেট: ${escapeHTML(c.rate)}</div>
-    <div style="font-size:10px; color:#10b981; margin-top:4px; font-weight:bold;"><i class="fa-solid fa-cloud-arrow-up"></i> সাবমিট করুন</div>
-  `;
-  el.onclick = () => {
-    SoundFX.playClick();
-    if (c.formUrl) window.open(c.formUrl, '_blank');
-  };
-  cont.appendChild(el);
-}
-
-function listenSubmissionsAndSold(uid) {
-  databaseRef.ref(`submissions/${uid}`).on('value', snap => {
-    const data = snap.val() || {};
-    const fullList = document.getElementById('soldAccountsFullList');
-    fullList.innerHTML = '';
-    const keys = Object.keys(data).reverse();
-    let sold = 0, pending = 0;
-    if (!keys.length) fullList.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px; font-size:12px;">কোনো হিস্ট্রি নেই</div>';
-    keys.forEach(k => {
-      const item = data[k];
-      const isApproved = item.status === 'Approved' || item.status === 'Sold';
-      if (isApproved) sold++;
-      if (item.status === 'Pending') pending++;
-      fullList.innerHTML += `
-        <div style="background:rgba(255,255,20,0.03); padding:12px; border-radius:14px; border:1px solid var(--glass-border); display:flex; justify-content:space-between; align-items:center;">
-          <div><b style="color:var(--text-main); font-size:13px;">${escapeHTML(item.categoryName)}</b><div style="font-size:11px; color:var(--vip-gold);">আইডি: ${item.submissionId}</div></div>
-          <span class="status-pill ${isApproved ? 'st-approved' : (item.status==='Rejected'?'st-rejected':'st-pending')}">${isApproved ? 'Sold সম্পন্ন' : item.status}</span>
-        </div>`;
-    });
-    document.getElementById('cntSoldApproved').innerText = sold + " টি";
-    document.getElementById('cntPendingSub').innerText = pending + " টি";
-  });
-}
-
-function listenYouTubeTutorials() {
-  databaseRef.ref('tutorialVideos').on('value', snap => {
-    const container = document.getElementById('videoTutorialsContainer');
-    container.innerHTML = '';
-    const items = Object.values(snap.val() || {});
-    if (!items.length) {
-      container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; padding:15px;">ভিডিও লোড হচ্ছে...</div>';
-      return;
-    }
-    items.forEach(v => {
-      let url = v.url || v.videoUrl || '';
-      let embedUrl = url;
-      if (url.includes('youtube.com/watch?v=')) embedUrl = 'https://www.youtube.com/embed/' + url.split('v=')[1]?.split('&')[0];
-      else if (url.includes('youtu.be/')) embedUrl = 'https://www.youtube.com/embed/' + url.split('youtu.be/')[1]?.split('?')[0];
-      container.innerHTML += `
-        <div class="glass-panel" style="padding:0; overflow:hidden;">
-          <iframe src="${embedUrl}" style="width:100%; height:200px; border:none;" allowfullscreen></iframe>
-          <div style="padding:10px 14px; font-weight:bold; font-size:13px; color:var(--vip-gold);">${escapeHTML(v.title || 'টিউটোরিয়াল')}</div>
-        </div>`;
-    });
-  });
-}
-
-function listenAdminConfig() {
-  databaseRef.ref('adminNotice/text').on('value', snap => {
-    document.getElementById('scrollingNoticeText').innerText = snap.val() || 'স্বাগতম Account Bazar Pro-তে!';
-  });
-  databaseRef.ref('adminNotice/pinned').on('value', snap => {
-    if (snap.val()) document.getElementById('tgPinnedMsgText').innerText = snap.val();
-  });
-  databaseRef.ref('adSettings/adminSheetUrl').on('value', snap => {
-    if (snap.val()) adminSheetLink = snap.val();
-  });
-  
-  // অ্যাডমিন প্যানেল থেকে Adsterra ব্যানার বা অ্যাড কোড লোড
-  databaseRef.ref('adSettings/topBannerCode').on('value', snap => {
-    if (snap.val()) AdsterraEngine.renderAd('adsterraTopBannerSlot', snap.val());
-  });
-}
-
-function claimGiftCode() {
-  SoundFX.playClick();
-  const code = document.getElementById('giftCodeRedeemInput').value.trim().toUpperCase();
-  if (!code) return;
-  const uid = auth.currentUser.uid;
-  databaseRef.ref('giftCodes/' + code).once('value', snap => {
-    const gift = snap.val();
-    if (!gift || !gift.active) { showToast('ভুল কোড!', 'error'); return; }
-    if (gift.claimedUsers && gift.claimedUsers[uid]) { showToast('ইতিমধ্যে ক্লেইম করেছেন!', 'error'); return; }
-    const amt = parseFloat(gift.amount);
-    databaseRef.ref(`users/${uid}/withdrawableBalance`).transaction(cur => Number((Number(cur || 0) + amt).toFixed(2)));
-    databaseRef.ref(`users/${uid}/availableBalance`).transaction(cur => Number((Number(cur || 0) + amt).toFixed(2)));
-    databaseRef.ref(`giftCodes/${code}/claimedUsers/${uid}`).set(Date.now());
-    closeGiftModal();
-    SoundFX.playWin();
-    showToast(`🎉 ৳ ${amt} টাকা যোগ হয়েছে!`, 'success');
-  });
-}
-
-function listenLeaderboard() {
-  databaseRef.ref('users').limitToLast(30).on('value', snap => {
-    const container = document.getElementById('leaderboardListContainer');
-    container.innerHTML = '';
-    const list = Object.values(snap.val() || {});
-    list.sort((a,b) => (b.withdrawableBalance||0) - (a.withdrawableBalance||0));
-    list.forEach((u, i) => {
-      container.innerHTML += `
-        <div style="display:flex; justify-content:space-between; background:var(--glass-card); padding:12px 14px; border-radius:14px; border:1.5px solid var(--glass-border);">
-          <b style="color:var(--vip-gold); font-size:13px;">#${i+1} ${escapeHTML(u.displayName||'User')}</b>
-          <b style="color:#10b981; font-size:13px;">৳ ${(u.withdrawableBalance||0).toFixed(2)}</b>
-        </div>`;
-    });
-  });
-}
-
-function toggleLanguage() {
-  SoundFX.playClick();
-  currentLanguage = (currentLanguage === 'bn') ? 'en' : 'bn';
-  localStorage.setItem('abp_lang', currentLanguage);
-  document.getElementById('langToggleBtn').innerHTML = `<i class="fa-solid fa-globe"></i> ${currentLanguage.toUpperCase()}`;
-  showToast(`ভাষা পরিবর্তন: ${currentLanguage === 'bn' ? 'বাংলা' : 'English'}`);
-}
-
-function escapeHTML(str) {
-  if (!str) return '';
-  return str.toString().replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
-}
-
-function initTheme() {
-  if (currentTheme === 'light') {
-    document.body.classList.add('light-theme');
-    document.getElementById('themeToggleBtn').innerText = '☀️';
-  } else {
-    document.body.classList.remove('light-theme');
-    document.getElementById('themeToggleBtn').innerText = '🌙';
-  }
-}
-function toggleTheme() {
-  SoundFX.playClick();
-  currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-  localStorage.setItem('abp_theme', currentTheme);
-  initTheme();
-}
-
-window.addEventListener('load', () => {
-  initTheme();
-  initDraggableFloatingBubble();
-  renderMultiBoxTabs();
-  detectUserCountryAndRegion();
-  AdsterraEngine.renderAd('adsterraTopBannerSlot');
-  drawSpinWheelCanvas();
-  
-  let p = 1;
-  const pEl = document.getElementById('loaderPercentage');
-  const iv = setInterval(() => {
-    p += 10;
-    if (pEl) pEl.innerText = p + '%';
-    if (p >= 100) {
-      clearInterval(iv);
-      const splash = document.getElementById('splashScreen');
-      splash.style.opacity = '0';
-      setTimeout(() => splash.style.display = 'none', 300);
+        uid: uid
+Citations
     }
   }, 16);
 });
 </script>
 </body>    
+</html>
