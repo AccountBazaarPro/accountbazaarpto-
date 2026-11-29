@@ -3,176 +3,741 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাপ বাজার - ফ্রি অ্যাপ ডাউনলোড</title>
+  <title>অ্যাপ বাজার - অ্যাডমিন প্যানেল</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --like: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      padding: 14px 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-    .nav-wrap {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between;
-    }
-    .brand { font-size: 1.35rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-    .search-box {
-      flex: 1; max-width: 380px; min-width: 220px;
-      padding: 9px 14px; border: 1px solid var(--border);
-      border-radius: 999px; outline: none; font-size: 0.95rem;
-    }
-    .search-box:focus { border-color: var(--primary); }
 
-    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-    .grid {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ================= AUTH SCREEN (COLORFUL) ================= */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #06b6d4 100%);
+      background-size: 200% 200%;
+      animation: gradientMove 8s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 30px 26px;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .auth-logo h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #4f46e5, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-logo p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .auth-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      gap: 6px;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.2s, box-shadow 0.2s;
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.25s;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
-    .app-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
-    .app-logo {
-      width: 64px; height: 64px; border-radius: 14px;
-      object-fit: cover; background: #e2e8f0; flex-shrink: 0;
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-box input,
+    .admin-form input,
+    .admin-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .input-box input.has-eye {
+      padding-right: 44px;
+    }
+
+    .input-box input:focus,
+    .admin-form input:focus,
+    .admin-form textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    /* চোখ আইকন বাটন */
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .eye-btn:hover {
+      color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--pink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .btn-gradient {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(236, 72, 153, 0.35);
+    }
+
+    .btn-gradient:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .alert-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .alert-msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= ADMIN DASHBOARD ================= */
+    .admin-header {
+      background: linear-gradient(135deg, #4f46e5, #db2777);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(79, 70, 229, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-logout {
+      background: #fff;
+      color: #db2777;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .admin-main {
+      max-width: 1150px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Colorful Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      padding: 20px;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .stat-1 { background: linear-gradient(135deg, #6366f1, #3b82f6); }
+    .stat-2 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .stat-3 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+
+    .stat-card span {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .stat-card h2 {
+      font-size: 2rem;
+      margin-top: 6px;
+      font-weight: 800;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-form .form-group {
+      margin-bottom: 14px;
+    }
+
+    .preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .logo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .app-row {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #fafafa;
+      transition: 0.2s;
+    }
+
+    .app-row:hover {
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .app-info img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
       border: 1px solid var(--border);
     }
-    .app-title { font-size: 1.1rem; font-weight: 700; color: var(--text); }
-    .app-desc-short {
-      color: var(--muted); font-size: 0.9rem; margin-bottom: 16px;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+
+    .app-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
     }
-    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .stats { display: flex; gap: 10px; align-items: center; }
-    .btn-icon {
-      background: #f8fafc; border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 999px; cursor: pointer;
-      font-size: 0.85rem; display: flex; align-items: center; gap: 5px;
-      color: var(--text); transition: 0.2s;
+
+    .app-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
-    .btn-icon.liked { background: #fee2e2; border-color: #fca5a5; color: var(--like); font-weight: 600; }
-    .btn-primary {
-      background: var(--primary); color: #fff; border: none;
-      padding: 8px 14px; border-radius: 10px; cursor: pointer;
-      font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-block;
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .empty { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
+
+    .btn-sm {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-edit { background: #3b82f6; }
+    .btn-comments { background: #8b5cf6; }
+    .btn-delete { background: #ef4444; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 999;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card); border-radius: 18px; width: 100%; max-width: 620px;
-      max-height: 90vh; overflow-y: auto; padding: 24px; position: relative;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    }
-    .close-btn {
-      position: absolute; top: 16px; right: 16px;
-      background: #f1f5f9; border: none; width: 34px; height: 34px;
-      border-radius: 50%; cursor: pointer; font-size: 1.1rem; font-weight: bold;
-    }
-    .modal-header { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; padding-right: 36px; }
-    .modal-logo { width: 76px; height: 76px; border-radius: 16px; object-fit: cover; border: 1px solid var(--border); }
-    .modal-desc { white-space: pre-line; color: #334155; font-size: 0.96rem; margin-bottom: 20px; }
-    .modal-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
-    .download-btn {
-      background: #16a34a; color: #fff; padding: 11px 22px;
-      border-radius: 10px; text-decoration: none; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .download-btn:hover { background: #15803d; }
 
-    /* Comments */
-    .comments-sec { border-top: 1px solid var(--border); padding-top: 18px; }
-    .comments-sec h3 { font-size: 1rem; margin-bottom: 12px; }
-    .comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .comment-form input, .comment-form textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.92rem; outline: none;
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
     }
-    .comment-form input:focus, .comment-form textarea:focus { border-color: var(--primary); }
-    .comment-item {
-      background: #f8fafc; border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; margin-bottom: 10px;
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
     }
-    .comment-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-    .comment-author { font-weight: 700; color: var(--text); }
+
+    .comment-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-wrap">
-      <div class="brand">📱 অ্যাপ বাজার</div>
-      <input type="text" id="searchInput" class="search-box" placeholder="অ্যাপ খুঁজুন..." />
-    </div>
-  </header>
+  <!-- ================= AUTH SECTION ================= -->
+  <section id="authSection" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-badge">🛡️</div>
+        <h1>অ্যাপ বাজার অ্যাডমিন</h1>
+        <p id="authSubtitle">অ্যাডমিন প্যানেলে প্রবেশ করতে লগইন করুন</p>
+      </div>
 
-  <main>
-    <div id="appsGrid" class="grid">
-      <div class="empty">অ্যাপ লোড হচ্ছে...</div>
-    </div>
-  </main>
+      <!-- Tabs (Login / Sign Up) -->
+      <div id="authTabs" class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">লগইন</button>
+        <button type="button" class="auth-tab" data-mode="signup">সাইন আপ</button>
+      </div>
 
-  <!-- App Details Modal -->
-  <div id="appModal" class="modal-backdrop">
-    <div class="modal">
-      <button class="close-btn" id="closeModal">✕</button>
-      <div class="modal-header">
-        <img id="mLogo" class="modal-logo" src="" alt="Logo" />
-        <div>
-          <h2 id="mName"></h2>
-          <small id="mDate" style="color: var(--muted);"></small>
+      <div id="authAlert" class="alert-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label>ইমেইল ঠিকানা</label>
+          <div class="input-box">
+            <input type="email" id="loginEmail" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>পাসওয়ার্ড</label>
+          <div class="input-box">
+            <input type="password" id="loginPassword" class="has-eye" placeholder="আপনার পাসওয়ার্ড দিন" required />
+            <button type="button" class="eye-btn" data-target="loginPassword" aria-label="পাসওয়ার্ড দেখুন"></button>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <button type="button" id="goForgotBtn" class="link-btn">ফরগেট পাসওয়ার্ড?</button>
+        </div>
+
+        <button type="submit" class="btn-gradient" id="loginSubmitBtn">লগইন করুন</button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" class="hidden">
+        <div class="form-group">
+          <label>আপনার নাম</label>
+          <div class="input-box">
+            <input type="text" id="signupName" placeholder="পূর্ণ নাম লিখুন" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ইমেইল ঠিকানা</label>
+          <div class="input-box">
+            <input type="email" id="signupEmail" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>পাসওয়ার্ড</label>
+          <div class="input-box">
+            <input type="password" id="signupPassword" class="has-eye" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" minlength="6" required />
+            <button type="button" class="eye-btn" data-target="signupPassword" aria-label="পাসওয়ার্ড দেখুন"></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>কনফার্ম পাসওয়ার্ড</label>
+          <div class="input-box">
+            <input type="password" id="signupConfirm" class="has-eye" placeholder="আবার পাসওয়ার্ড লিখুন" minlength="6" required />
+            <button type="button" class="eye-btn" data-target="signupConfirm" aria-label="পাসওয়ার্ড দেখুন"></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gradient" id="signupSubmitBtn">নতুন অ্যাকাউন্ট খুলুন</button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotForm" class="hidden">
+        <div class="form-group">
+          <label>আপনার রেজিস্টার্ড ইমেইল</label>
+          <div class="input-box">
+            <input type="email" id="forgotEmail" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gradient" id="forgotSubmitBtn">পাসওয়ার্ড রিসেট লিংক পাঠান</button>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <button type="button" id="backToLoginBtn" class="link-btn">← লগইন পেজে ফিরে যান</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN DASHBOARD SECTION ================= -->
+  <section id="adminSection" class="hidden">
+    <header class="admin-header">
+      <div class="header-inner">
+        <div class="brand-title">📱 অ্যাপ বাজার — অ্যাডমিন কার্ড</div>
+        <div class="user-actions">
+          <span id="adminUserBadge" class="user-pill">Admin</span>
+          <button id="logoutBtn" class="btn-logout">লগআউট</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card stat-1">
+          <span>মোট অ্যাপ</span>
+          <h2 id="statApps">0</h2>
+        </div>
+        <div class="stat-card stat-2">
+          <span>মোট লাইক ❤️</span>
+          <h2 id="statLikes">0</h2>
+        </div>
+        <div class="stat-card stat-3">
+          <span>মোট কমেন্ট 💬</span>
+          <h2 id="statComments">0</h2>
         </div>
       </div>
 
-      <p id="mDesc" class="modal-desc"></p>
+      <div class="dashboard-layout">
+        <!-- Add / Edit App Form -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span id="formHeading">➕ নতুন অ্যাপ যুক্ত করুন</span>
+          </div>
 
-      <div class="modal-bar">
-        <a id="mDownload" class="download-btn" href="#" target="_blank" rel="noopener noreferrer">⬇ ডাউনলোড করুন</a>
-        <button id="mLikeBtn" class="btn-icon">❤️ <span id="mLikeCount">0</span></button>
-      </div>
+          <form id="appForm" class="admin-form">
+            <input type="hidden" id="editAppId" />
 
-      <div class="comments-sec">
-        <h3>💬 মতামত / কমেন্ট (<span id="mCommentCount">0</span>)</h3>
-        <form id="commentForm" class="comment-form">
-          <input type="text" id="cName" placeholder="আপনার নাম" required maxlength="40" />
-          <textarea id="cText" rows="2" placeholder="অ্যাপটি সম্পর্কে আপনার মতামত লিখুন..." required maxlength="400"></textarea>
-          <button type="submit" class="btn-primary" style="align-self: flex-start;">কমেন্ট পোস্ট করুন</button>
-        </form>
-        <div id="commentsList"></div>
+            <div class="form-group">
+              <label>অ্যাপের নাম</label>
+              <input type="text" id="appName" placeholder="যেমন: ফ্রি গেমস" required />
+            </div>
+
+            <div class="form-group">
+              <label>লোগো ছবির লিংক (URL)</label>
+              <input type="url" id="appImage" placeholder="https://..." required />
+              <div class="preview-wrap">
+                <img id="logoPreview" class="logo-preview" src="https://via.placeholder.com/100?text=Logo" alt="Preview" />
+                <small style="color: var(--muted);">লোগোর লাইভ প্রিভিউ</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ডাউনলোড লিংক (APK / Drive / Play Store)</label>
+              <input type="url" id="appDownload" placeholder="https://..." required />
+            </div>
+
+            <div class="form-group">
+              <label>অ্যাপের বিবরণ</label>
+              <textarea id="appDesc" rows="4" placeholder="অ্যাপ সম্পর্কে বিস্তারিত লিখুন..." required></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-gradient" id="saveAppBtn">অ্যাপ পাবলিশ করুন</button>
+              <button type="button" class="btn-cancel hidden" id="cancelEditBtn">বাতিল</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Apps List -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📦 প্রকাশিত অ্যাপসমূহ</span>
+            <input type="text" id="adminSearch" placeholder="খুঁজুন..." style="padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; outline: none; max-width: 190px;" />
+          </div>
+          <div id="adminAppsList" class="app-list">
+            <p style="color: var(--muted);">লোড হচ্ছে...</p>
+          </div>
+        </div>
       </div>
+    </main>
+  </section>
+
+  <!-- Comments Management Modal -->
+  <div id="commentsModal" class="modal-backdrop">
+    <div class="modal">
+      <button class="close-btn" id="closeCommentsModal">✕</button>
+      <h3 id="cmModalTitle" style="margin-bottom: 14px; padding-right: 30px;">কমেন্টসমূহ</h3>
+      <div id="cmModalList"></div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAf_5tTj4gDGW6_VCPhzlfhTvLFm2d-w8s",
@@ -186,22 +751,158 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
 
-    // Unique visitor ID for Like toggle
-    let visitorId = localStorage.getItem("visitor_uid");
-    if (!visitorId) {
-      visitorId = "v_" + Math.random().toString(36).substring(2, 12) + Date.now();
-      localStorage.setItem("visitor_uid", visitorId);
+    /* ================= EYE ICON TOGGLE ================= */
+    const eyeOpenSVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const eyeOffSVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+    document.querySelectorAll(".eye-btn").forEach((btn) => {
+      btn.innerHTML = eyeOpenSVG;
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.innerHTML = isHidden ? eyeOffSVG : eyeOpenSVG;
+      });
+    });
+
+    /* ================= AUTH NAVIGATION & MESSAGES ================= */
+    const authSection = document.getElementById("authSection");
+    const adminSection = document.getElementById("adminSection");
+    const authTabs = document.getElementById("authTabs");
+    const authSubtitle = document.getElementById("authSubtitle");
+    const authAlert = document.getElementById("authAlert");
+
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const forgotForm = document.getElementById("forgotForm");
+
+    function showAlert(msg, type = "error") {
+      authAlert.textContent = msg;
+      authAlert.className = `alert-msg ${type}`;
     }
 
+    function clearAlert() {
+      authAlert.textContent = "";
+      authAlert.className = "alert-msg";
+    }
+
+    function switchAuthMode(mode) {
+      clearAlert();
+      loginForm.classList.add("hidden");
+      signupForm.classList.add("hidden");
+      forgotForm.classList.add("hidden");
+
+      document.querySelectorAll(".auth-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.mode === mode);
+      });
+
+      if (mode === "login") {
+        authTabs.classList.remove("hidden");
+        loginForm.classList.remove("hidden");
+        authSubtitle.textContent = "অ্যাডমিন প্যানেলে প্রবেশ করতে লগইন করুন";
+      } else if (mode === "signup") {
+        authTabs.classList.remove("hidden");
+        signupForm.classList.remove("hidden");
+        authSubtitle.textContent = "নতুন অ্যাডমিন অ্যাকাউন্ট তৈরি করুন";
+      } else if (mode === "forgot") {
+        authTabs.classList.add("hidden");
+        forgotForm.classList.remove("hidden");
+        authSubtitle.textContent = "আপনার পাসওয়ার্ড পুনরুদ্ধার করুন";
+      }
+    }
+
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchAuthMode(tab.dataset.mode));
+    });
+    document.getElementById("goForgotBtn").addEventListener("click", () => switchAuthMode("forgot"));
+    document.getElementById("backToLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+
+    function getBengaliAuthError(code) {
+      const map = {
+        "auth/invalid-email": "ইমেইল ঠিকানাটি সঠিক নয়।",
+        "auth/user-not-found": "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।",
+        "auth/wrong-password": "ভুল পাসওয়ার্ড দিয়েছেন।",
+        "auth/invalid-credential": "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।",
+        "auth/email-already-in-use": "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।",
+        "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+        "auth/operation-not-allowed": "Firebase Console থেকে Email/Password লগইন চালু করুন।",
+        "auth/too-many-requests": "অনেকবার চেষ্টা করা হয়েছে, একটু পর আবার চেষ্টা করুন।"
+      };
+      return map[code] || "সমস্যা হয়েছে! আবার চেষ্টা করুন।";
+    }
+
+    // Login
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        showAlert(getBengaliAuthError(err.code), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Sign Up
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const pass = document.getElementById("signupPassword").value;
+      const confirm = document.getElementById("signupConfirm").value;
+
+      if (pass !== confirm) {
+        showAlert("দুটি পাসওয়ার্ড মেলেনি!", "error");
+        return;
+      }
+
+      const btn = document.getElementById("signupSubmitBtn");
+      btn.disabled = true;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: name });
+      } catch (err) {
+        showAlert(getBengaliAuthError(err.code), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Forgot Password
+    forgotForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const email = document.getElementById("forgotEmail").value.trim();
+      const btn = document.getElementById("forgotSubmitBtn");
+      btn.disabled = true;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAlert("পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে! ইনবক্স বা স্প্যাম চেক করুন।", "success");
+        forgotForm.reset();
+      } catch (err) {
+        showAlert(getBengaliAuthError(err.code), "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    /* ================= ADMIN DASHBOARD LOGIC ================= */
     let appsData = {};
     let likesData = {};
     let commentsData = {};
-    let activeAppId = null;
-
-    const appsGrid = document.getElementById("appsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const modal = document.getElementById("appModal");
+    let dataListening = false;
+    let activeCommentAppId = null;
 
     const escapeHtml = (str = "") =>
       str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -211,169 +912,202 @@
       return "https://via.placeholder.com/100?text=App";
     };
 
-    // Listen to Apps, Likes, Comments in real-time
-    onValue(ref(db, "apps"), (snap) => {
-      appsData = snap.val() || {};
-      renderApps();
-      if (activeAppId && appsData[activeAppId]) updateModalContent();
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authSection.classList.add("hidden");
+        adminSection.classList.remove("hidden");
+        document.getElementById("adminUserBadge").textContent = user.displayName || user.email;
+        if (!dataListening) {
+          startRealtimeListeners();
+          dataListening = true;
+        }
+      } else {
+        adminSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+      }
     });
 
-    onValue(ref(db, "likes"), (snap) => {
-      likesData = snap.val() || {};
-      renderApps();
-      if (activeAppId) updateModalContent();
-    });
+    function startRealtimeListeners() {
+      onValue(ref(db, "apps"), (snap) => {
+        appsData = snap.val() || {};
+        renderDashboard();
+      });
+      onValue(ref(db, "likes"), (snap) => {
+        likesData = snap.val() || {};
+        renderDashboard();
+      });
+      onValue(ref(db, "comments"), (snap) => {
+        commentsData = snap.val() || {};
+        renderDashboard();
+        if (activeCommentAppId) renderCommentsModal(activeCommentAppId);
+      });
+    }
 
-    onValue(ref(db, "comments"), (snap) => {
-      commentsData = snap.val() || {};
-      renderApps();
-      if (activeAppId) updateModalContent();
-    });
+    function renderDashboard() {
+      const appEntries = Object.entries(appsData).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
 
-    function renderApps() {
-      const query = searchInput.value.trim().toLowerCase();
-      const entries = Object.entries(appsData)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0))
-        .filter(([, item]) =>
-          !query ||
-          (item.name || "").toLowerCase().includes(query) ||
-          (item.description || "").toLowerCase().includes(query)
-        );
+      let totalLikes = 0;
+      Object.values(likesData).forEach((obj) => { totalLikes += Object.keys(obj || {}).length; });
 
-      if (entries.length === 0) {
-        appsGrid.innerHTML = `<div class="empty">কোনো অ্যাপ পাওয়া যায়নি।</div>`;
+      let totalComments = 0;
+      Object.values(commentsData).forEach((obj) => { totalComments += Object.keys(obj || {}).length; });
+
+      document.getElementById("statApps").textContent = appEntries.length;
+      document.getElementById("statLikes").textContent = totalLikes;
+      document.getElementById("statComments").textContent = totalComments;
+
+      const query = document.getElementById("adminSearch").value.trim().toLowerCase();
+      const filtered = appEntries.filter(([, item]) =>
+        !query || (item.name || "").toLowerCase().includes(query)
+      );
+
+      const listEl = document.getElementById("adminAppsList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="color: var(--muted);">কোনো অ্যাপ পাওয়া যায়নি।</p>`;
         return;
       }
 
-      appsGrid.innerHTML = entries.map(([id, item]) => {
-        const appLikes = likesData[id] || {};
-        const likeCount = Object.keys(appLikes).length;
-        const isLiked = !!appLikes[visitorId];
-        const commentCount = Object.keys(commentsData[id] || {}).length;
-
+      listEl.innerHTML = filtered.map(([id, item]) => {
+        const likes = Object.keys(likesData[id] || {}).length;
+        const comments = Object.keys(commentsData[id] || {}).length;
         return `
-          <div class="card">
-            <div>
-              <div class="app-head">
-                <img class="app-logo" src="${safeUrl(item.image)}" alt="${escapeHtml(item.name)}" />
-                <div class="app-title">${escapeHtml(item.name)}</div>
+          <div class="app-row">
+            <div class="app-info">
+              <img src="${safeUrl(item.image)}" alt="${escapeHtml(item.name)}" />
+              <div>
+                <h4>${escapeHtml(item.name)}</h4>
+                <div class="app-meta">❤️ ${likes} লাইক • 💬 ${comments} কমেন্ট</div>
               </div>
-              <p class="app-desc-short">${escapeHtml(item.description)}</p>
             </div>
-            <div class="card-actions">
-              <div class="stats">
-                <button class="btn-icon ${isLiked ? "liked" : ""}" data-like="${id}">
-                  ❤️ ${likeCount}
-                </button>
-                <button class="btn-icon" data-open="${id}">
-                  💬 ${commentCount}
-                </button>
-              </div>
-              <button class="btn-primary" data-open="${id}">বিস্তারিত ও ডাউনলোড</button>
+            <div class="row-actions">
+              <button class="btn-sm btn-edit" data-edit="${id}">এডিট</button>
+              <button class="btn-sm btn-comments" data-comments="${id}">কমেন্ট (${comments})</button>
+              <button class="btn-sm btn-delete" data-delete="${id}">ডিলিট</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    // Event delegation for Like & Open Modal
-    appsGrid.addEventListener("click", (e) => {
-      const likeBtn = e.target.closest("[data-like]");
-      if (likeBtn) {
-        toggleLike(likeBtn.dataset.like);
+    document.getElementById("adminSearch").addEventListener("input", renderDashboard);
+
+    // Logo Preview
+    const appImageInput = document.getElementById("appImage");
+    const logoPreview = document.getElementById("logoPreview");
+    appImageInput.addEventListener("input", () => {
+      logoPreview.src = safeUrl(appImageInput.value.trim());
+    });
+
+    // Save / Update App
+    const appForm = document.getElementById("appForm");
+    const editAppIdInput = document.getElementById("editAppId");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    appForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editAppIdInput.value;
+      const payload = {
+        name: document.getElementById("appName").value.trim(),
+        image: document.getElementById("appImage").value.trim(),
+        downloadUrl: document.getElementById("appDownload").value.trim(),
+        description: document.getElementById("appDesc").value.trim()
+      };
+
+      if (id) {
+        await update(ref(db, `apps/${id}`), payload);
+        resetAppForm();
+      } else {
+        payload.createdAt = Date.now();
+        await push(ref(db, "apps"), payload);
+        resetAppForm();
+      }
+    });
+
+    function resetAppForm() {
+      appForm.reset();
+      editAppIdInput.value = "";
+      logoPreview.src = "https://via.placeholder.com/100?text=Logo";
+      document.getElementById("formHeading").textContent = "➕ নতুন অ্যাপ যুক্ত করুন";
+      document.getElementById("saveAppBtn").textContent = "অ্যাপ পাবলিশ করুন";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetAppForm);
+
+    // Row Actions (Edit, Delete, Comments)
+    document.getElementById("adminAppsList").addEventListener("click", async (e) => {
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn) {
+        const id = editBtn.dataset.edit;
+        const item = appsData[id];
+        if (!item) return;
+        editAppIdInput.value = id;
+        document.getElementById("appName").value = item.name || "";
+        document.getElementById("appImage").value = item.image || "";
+        document.getElementById("appDownload").value = item.downloadUrl || "";
+        document.getElementById("appDesc").value = item.description || "";
+        logoPreview.src = safeUrl(item.image);
+        document.getElementById("formHeading").textContent = "✏️ অ্যাপ এডিট করুন";
+        document.getElementById("saveAppBtn").textContent = "আপডেট সেভ করুন";
+        cancelEditBtn.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      const openBtn = e.target.closest("[data-open]");
-      if (openBtn) {
-        openModal(openBtn.dataset.open);
+
+      const delBtn = e.target.closest("[data-delete]");
+      if (delBtn) {
+        const id = delBtn.dataset.delete;
+        if (confirm("আপনি কি নিশ্চিতভাবে এই অ্যাপটি ডিলিট করতে চান?")) {
+          await remove(ref(db, `apps/${id}`));
+          await remove(ref(db, `likes/${id}`));
+          await remove(ref(db, `comments/${id}`));
+        }
+        return;
+      }
+
+      const cmBtn = e.target.closest("[data-comments]");
+      if (cmBtn) {
+        activeCommentAppId = cmBtn.dataset.comments;
+        renderCommentsModal(activeCommentAppId);
+        document.getElementById("commentsModal").classList.add("open");
       }
     });
 
-    searchInput.addEventListener("input", renderApps);
+    function renderCommentsModal(appId) {
+      const appItem = appsData[appId];
+      document.getElementById("cmModalTitle").textContent = `💬 ${appItem ? appItem.name : ""} - কমেন্টসমূহ`;
+      const entries = Object.entries(commentsData[appId] || {}).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const box = document.getElementById("cmModalList");
 
-    async function toggleLike(appId) {
-      const likeRef = ref(db, `likes/${appId}/${visitorId}`);
-      const isLiked = !!(likesData[appId] && likesData[appId][visitorId]);
-      if (isLiked) {
-        await remove(likeRef);
-      } else {
-        await set(likeRef, true);
+      if (entries.length === 0) {
+        box.innerHTML = `<p style="color: var(--muted);">কোনো কমেন্ট নেই।</p>`;
+        return;
       }
-    }
 
-    function openModal(appId) {
-      activeAppId = appId;
-      updateModalContent();
-      modal.classList.add("open");
-    }
-
-    function updateModalContent() {
-      const item = appsData[activeAppId];
-      if (!item) return;
-
-      document.getElementById("mLogo").src = safeUrl(item.image);
-      document.getElementById("mName").textContent = item.name || "";
-      document.getElementById("mDate").textContent = item.createdAt
-        ? "যুক্ত হয়েছে: " + new Date(item.createdAt).toLocaleDateString("bn-BD")
-        : "";
-      document.getElementById("mDesc").textContent = item.description || "";
-      document.getElementById("mDownload").href = safeUrl(item.downloadUrl);
-
-      const appLikes = likesData[activeAppId] || {};
-      const likeCount = Object.keys(appLikes).length;
-      const isLiked = !!appLikes[visitorId];
-      const mLikeBtn = document.getElementById("mLikeBtn");
-      mLikeBtn.classList.toggle("liked", isLiked);
-      document.getElementById("mLikeCount").textContent = likeCount;
-
-      const appComments = Object.values(commentsData[activeAppId] || {})
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      document.getElementById("mCommentCount").textContent = appComments.length;
-
-      const cList = document.getElementById("commentsList");
-      if (appComments.length === 0) {
-        cList.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">এখনো কোনো কমেন্ট নেই। প্রথম কমেন্ট করুন!</p>`;
-      } else {
-        cList.innerHTML = appComments.map((c) => `
-          <div class="comment-item">
-            <div class="comment-meta">
-              <span class="comment-author">${escapeHtml(c.author)}</span>
-              <span>${c.createdAt ? new Date(c.createdAt).toLocaleString("bn-BD") : ""}</span>
+      box.innerHTML = entries.map(([cid, c]) => `
+        <div class="comment-card">
+          <div>
+            <strong>${escapeHtml(c.author)}</strong>
+            <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 4px;">
+              ${c.createdAt ? new Date(c.createdAt).toLocaleString("bn-BD") : ""}
             </div>
-            <div>${escapeHtml(c.text)}</div>
+            <p style="font-size: 0.92rem;">${escapeHtml(c.text)}</p>
           </div>
-        `).join("");
-      }
+          <button class="btn-sm btn-delete" data-del-comment="${cid}">ডিলিট</button>
+        </div>
+      `).join("");
     }
 
-    document.getElementById("mLikeBtn").addEventListener("click", () => {
-      if (activeAppId) toggleLike(activeAppId);
-    });
-
-    document.getElementById("commentForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!activeAppId) return;
-      const author = document.getElementById("cName").value.trim();
-      const text = document.getElementById("cText").value.trim();
-      if (!author || !text) return;
-
-      await push(ref(db, `comments/${activeAppId}`), {
-        author,
-        text,
-        createdAt: Date.now()
-      });
-      document.getElementById("cText").value = "";
-    });
-
-    document.getElementById("closeModal").addEventListener("click", () => {
-      modal.classList.remove("open");
-      activeAppId = null;
-    });
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.remove("open");
-        activeAppId = null;
+    document.getElementById("cmModalList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del-comment]");
+      if (btn && activeCommentAppId) {
+        await remove(ref(db, `comments/${activeCommentAppId}/${btn.dataset.delComment}`));
       }
+    });
+
+    document.getElementById("closeCommentsModal").addEventListener("click", () => {
+      document.getElementById("commentsModal").classList.remove("open");
+      activeCommentAppId = null;
     });
   </script>
 </body>
